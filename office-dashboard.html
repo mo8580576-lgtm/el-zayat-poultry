@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة مدير المكتب | الزيات للدواجن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071525;color:white;font-family:Tahoma,Arial}
+header{padding:20px 5%;background:#10283b;border-bottom:1px solid #29485a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{color:#e5bd69;font-size:21px;font-weight:bold}
+a{color:#e5bd69;text-decoration:none}
+main{max-width:1200px;margin:auto;padding:30px 5%}
+h1{font-size:29px}
+p{color:#adc1cc;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:24px 0}
+.card,.panel{background:#10283b;border:1px solid #29485a;border-radius:16px;padding:22px}
+.card small{color:#a9c0cc}
+.number{font-size:28px;color:#e5bd69;font-weight:bold;margin-top:12px}
+.panel{margin:22px 0}
+.panel h2{color:#e5bd69}
+label{display:block;margin:14px 0 7px}
+input,select{width:100%;padding:13px;background:#071525;color:white;border:1px solid #36566a;border-radius:9px}
+button{background:#d6ad59;color:#102033;border:0;padding:13px 19px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.entry{padding:16px;background:#0b2031;border:1px solid #29485a;border-radius:12px;margin-top:12px;line-height:1.8}
+.tag{color:#8de0b9;font-size:12px}
+.notice{border-right:4px solid #d6ad59}
+footer{text-align:center;padding:25px;color:#8ba6b5}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🐓 الزيات للدواجن | إدارة المكاتب</div>
+<a href="index.html">الرئيسية ←</a>
+</header>
+
+<main>
+<h1>لوحة تحكم مدير المكتب</h1>
+<p>إدارة المزارع والعملاء والمهندسين والعمال من مكان واحد.</p>
+
+<div class="grid">
+<div class="card"><small>المزارع التابعة</small><div class="number" id="farmCount">0</div></div>
+<div class="card"><small>المهندسون</small><div class="number" id="engineerCount">0</div></div>
+<div class="card"><small>العمال</small><div class="number" id="workerCount">0</div></div>
+<div class="card"><small>التنبيهات</small><div class="number" id="noticeCount">0</div></div>
+</div>
+
+<div class="panel">
+<h2>🏡 إضافة مزرعة تابعة للمكتب</h2>
+<form id="farmForm">
+<label>اسم المزرعة</label>
+<input id="farmName" required placeholder="اسم المزرعة">
+<label>اسم صاحب المزرعة</label>
+<input id="owner" required placeholder="اسم صاحب المزرعة">
+<label>الموقع</label>
+<input id="location" required placeholder="المحافظة والمركز">
+<label>نوع النشاط</label>
+<select id="activity">
+<option>تسمين</option><option>إنتاج بيض</option><option>أمهات</option><option>تفريخ</option>
+</select>
+<button>إضافة المزرعة</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>👨‍🔬 إضافة مهندس أو عامل</h2>
+<form id="staffForm">
+<label>اسم الموظف</label>
+<input id="staffName" required placeholder="الاسم">
+<label>نوع الحساب</label>
+<select id="staffRole">
+<option value="مهندس">مهندس</option>
+<option value="عامل">عامل</option>
+</select>
+<label>المزرعة التابعة له</label>
+<select id="staffFarm" required></select>
+<button>إضافة الموظف</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>📋 المزارع التابعة للمكتب</h2>
+<div class="list" id="farmList">لا توجد مزارع مضافة.</div>
+</div>
+
+<div class="panel">
+<h2>👥 فريق العمل</h2>
+<div id="staffList">لا يوجد موظفون مضافون.</div>
+</div>
+
+<div class="panel">
+<h2>🔔 مركز إشعارات المكتب</h2>
+<p>كل مزرعة لها تنبيهات مستقلة حسب عمر الدورة وحالة العنابر وبياناتها. هنا يظهر ملخص التنبيهات للمكتب، دون خلط تفاصيل المزارع.</p>
+<div id="notices">
+<div class="entry notice">سيظهر هنا ملخص التنبيهات بعد ربط النظام ببيانات المزارع الفعلية.</div>
+</div>
+</div>
+</main>
+
+<footer>EL ZAYAT POULTRY — نظام إدارة المكاتب</footer>
+
+<script>
+const farms=[];
+const staff=[];
+
+function update(){
+ document.getElementById("farmCount").textContent=farms.length;
+ document.getElementById("engineerCount").textContent=staff.filter(s=>s.role==="مهندس").length;
+ document.getElementById("workerCount").textContent=staff.filter(s=>s.role==="عامل").length;
+
+ const farmList=document.getElementById("farmList");
+ farmList.innerHTML="";
+ farms.forEach((f,i)=>{
+  const card=document.createElement("div");
+  card.className="entry";
+  card.textContent="🏡 "+f.name+" | المالك: "+f.owner+" | الموقع: "+f.location+" | النشاط: "+f.activity;
+  farmList.append(card);
+ });
+
+ const select=document.getElementById("staffFarm");
+ select.innerHTML="";
+ farms.forEach((f,i)=>{
+  const option=document.createElement("option");
+  option.value=i;
+  option.textContent=f.name;
+  select.append(option);
+ });
+
+ const staffList=document.getElementById("staffList");
+ staffList.innerHTML="";
+ staff.forEach(s=>{
+  const item=document.createElement("div");
+  item.className="entry";
+  item.textContent="👤 "+s.name+" | "+s.role+" | المزرعة: "+s.farm;
+  staffList.append(item);
+ });
+ if(!farms.length){
+  farmList.textContent="لا توجد مزارع مضافة.";
+  select.innerHTML='<option value="">أضف مزرعة أولًا</option>';
+ }
+ if(!staff.length)staffList.textContent="لا يوجد موظفون مضافون.";
+}
+
+document.getElementById("farmForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ farms.push({
+  name:document.getElementById("farmName").value,
+  owner:document.getElementById("owner").value,
+  location:document.getElementById("location").value,
+  activity:document.getElementById("activity").value
+ });
+ update();
+ e.target.reset();
+});
+
+document.getElementById("staffForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const index=Number(document.getElementById("staffFarm").value);
+ if(!farms[index])return;
+ staff.push({
+  name:document.getElementById("staffName").value,
+  role:document.getElementById("staffRole").value,
+  farm:farms[index].name
+ });
+ update();
+ e.target.reset();
+});
+
+update();
+</script>
+</body>
+</html>
