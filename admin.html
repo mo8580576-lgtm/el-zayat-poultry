@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم مالك المنصة | الزيات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071525;color:white;font-family:Tahoma,Arial}
+header{background:#10283b;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #29485a}
+.logo{color:#e5bd69;font-weight:bold;font-size:21px}
+a{color:#e5bd69;text-decoration:none}
+main{max-width:1200px;margin:auto;padding:30px 5%}
+h1{font-size:29px}
+.sub{color:#a9c0cc;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:25px 0}
+.card{background:#10283b;border:1px solid #29485a;border-radius:16px;padding:23px;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:#d6ad59}
+.card small{color:#a9c0cc}
+.number{font-size:29px;color:#e5bd69;font-weight:bold;margin-top:12px}
+.panel{background:#10283b;border:1px solid #29485a;border-radius:16px;padding:23px;margin:20px 0}
+.panel h2{color:#e5bd69}
+button{background:#d6ad59;color:#102033;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:12px;margin:8px 0 15px;background:#071525;color:white;border:1px solid #36566a;border-radius:8px}
+label{color:#d5e3e9}
+.item{padding:14px 0;border-bottom:1px solid #29485a;color:#c4d4dc;line-height:1.8}
+.tag{color:#8de0b9}
+footer{text-align:center;padding:25px;color:#8ba6b5}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🐓 الزيات للدواجن | مركز التحكم</div>
+ <a href="index.html">الصفحة الرئيسية ←</a>
+</header>
+
+<main>
+<h1>لوحة تحكم مالك المنصة</h1>
+<p class="sub">مرحبًا بك في مركز إدارة ومتابعة منصة الزيات للدواجن.</p>
+
+<div class="grid">
+ <div class="card"><small>إجمالي المستخدمين</small><div class="number">0</div></div>
+ <div class="card"><small>إجمالي المزارع</small><div class="number">0</div></div>
+ <div class="card"><small>إجمالي العنابر</small><div class="number">0</div></div>
+ <div class="card"><small>التنبيهات الجديدة</small><div class="number">0</div></div>
+</div>
+
+<div class="panel">
+<h2>👥 إدارة المستخدمين</h2>
+<p>إضافة المستخدمين وتحديد صلاحياتهم.</p>
+<form id="userForm">
+<label>اسم المستخدم</label>
+<input id="name" placeholder="الاسم الكامل" required>
+<label>البريد الإلكتروني</label>
+<input id="email" type="email" placeholder="البريد الإلكتروني" required>
+<label>نوع الحساب</label>
+<select id="role">
+<option>صاحب المزرعة</option>
+<option>مهندس المزرعة</option>
+<option>عامل المزرعة</option>
+</select>
+<button type="submit">إضافة مستخدم تجريبي</button>
+</form>
+<div id="users"><p>لا يوجد مستخدمون مسجلون في هذه التجربة.</p></div>
+</div>
+
+<div class="panel">
+<h2>🔔 مركز الإشعارات</h2>
+<div class="item">📌 ستظهر هنا تنبيهات النظام عند ربطه بالخادم.</div>
+<div class="item">📌 متابعة التسجيلات الناقصة للمزارع.</div>
+<div class="item">📌 تنبيهات نشاط المستخدمين وإدارة الحسابات.</div>
+</div>
+
+<div class="panel">
+<h2>🛡️ صلاحيات المنصة</h2>
+<div class="item">مالك المنصة: إدارة المنصة والإعدادات العامة.</div>
+<div class="item">صاحب المزرعة: إدارة مزرعته وفريقه.</div>
+<div class="item">مهندس المزرعة: متابعة البيانات الفنية ومراجعتها.</div>
+<div class="item">عامل المزرعة: تسجيل البيانات اليومية والمهام المسموحة.</div>
+</div>
+
+<div class="panel">
+<h2>⚙️ إعدادات المنصة</h2>
+<p>إعدادات الحسابات والأمان واللغات والخدمات سيتم تفعيلها في مرحلة الربط الخلفي.</p>
+<span class="tag">واجهة تجريبية</span>
+</div>
+</main>
+
+<footer>EL ZAYAT POULTRY | إدارة المنصة</footer>
+
+<script>
+const users=[];
+document.getElementById("userForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const user={
+  name:document.getElementById("name").value,
+  email:document.getElementById("email").value,
+  role:document.getElementById("role").value
+ };
+ users.push(user);
+ const item=document.createElement("div");
+ item.className="item";
+ item.textContent="👤 "+user.name+" | "+user.email+" | "+user.role;
+ document.getElementById("users").prepend(item);
+ this.reset();
+});
+</script>
+</body>
+</html>
