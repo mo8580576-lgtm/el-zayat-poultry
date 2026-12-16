@@ -4,171 +4,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة مدير المكتب | الزيات للدواجن</title>
+<title>مدير المكتب | الزيات للدواجن</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071525;color:white;font-family:Tahoma,Arial}
-header{padding:20px 5%;background:#10283b;border-bottom:1px solid #29485a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{color:#e5bd69;font-size:21px;font-weight:bold}
-a{color:#e5bd69;text-decoration:none}
-main{max-width:1200px;margin:auto;padding:30px 5%}
-h1{font-size:29px}
-p{color:#adc1cc;line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:24px 0}
-.card,.panel{background:#10283b;border:1px solid #29485a;border-radius:16px;padding:22px}
-.card small{color:#a9c0cc}
-.number{font-size:28px;color:#e5bd69;font-weight:bold;margin-top:12px}
-.panel{margin:22px 0}
-.panel h2{color:#e5bd69}
-label{display:block;margin:14px 0 7px}
-input,select{width:100%;padding:13px;background:#071525;color:white;border:1px solid #36566a;border-radius:9px}
-button{background:#d6ad59;color:#102033;border:0;padding:13px 19px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:16px}
-.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.entry{padding:16px;background:#0b2031;border:1px solid #29485a;border-radius:12px;margin-top:12px;line-height:1.8}
-.tag{color:#8de0b9;font-size:12px}
-.notice{border-right:4px solid #d6ad59}
-footer{text-align:center;padding:25px;color:#8ba6b5}
+body{margin:0;background:#081522;color:#edf5f5;font-family:Tahoma,Arial}
+header{padding:24px 18px;background:#102638;border-bottom:2px solid #18b6a4}
+header h1{margin:0;color:#29d5c0;font-size:24px}
+header p{color:#b5c9d2;font-size:13px}
+main{max-width:1000px;margin:auto;padding:18px}
+.card{background:#102638;border:1px solid #244454;border-radius:15px;padding:18px;margin:15px 0}
+h2{font-size:19px;color:#f0c66b;margin-top:0}
+label{display:block;margin:12px 0 6px;color:#c6d8df;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #365568;background:#091b29;color:white;font-size:15px}
+button{border:0;border-radius:9px;padding:11px 15px;background:#16aa9b;color:white;font-weight:bold;margin:7px 4px 0 0;cursor:pointer}
+.secondary{background:#344d5c}
+.danger{background:#a94343}
+.item{background:#0b1d2b;border:1px solid #345467;border-radius:12px;padding:15px;margin:12px 0}
+.item h3{color:#29d5c0;margin-top:0}
+.info{color:#c3d4dc;font-size:13px;line-height:1.9}
+.tag{display:inline-block;background:#193d4b;color:#f0c66b;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#0b1d2b;padding:14px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#29d5c0}
+.stat span{font-size:12px;color:#b5c9d2}
+.empty{color:#9eb6c2;font-size:13px;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">🐓 الزيات للدواجن | إدارة المكاتب</div>
-<a href="index.html">الرئيسية ←</a>
+<h1>EL ZAYAT POULTRY</h1>
+<p>لوحة مدير المكتب | الإدارة والتشغيل والمتابعة</p>
 </header>
-
 <main>
-<h1>لوحة تحكم مدير المكتب</h1>
-<p>إدارة المزارع والعملاء والمهندسين والعمال من مكان واحد.</p>
 
-<div class="grid">
-<div class="card"><small>المزارع التابعة</small><div class="number" id="farmCount">0</div></div>
-<div class="card"><small>المهندسون</small><div class="number" id="engineerCount">0</div></div>
-<div class="card"><small>العمال</small><div class="number" id="workerCount">0</div></div>
-<div class="card"><small>التنبيهات</small><div class="number" id="noticeCount">0</div></div>
+<div class="card">
+<h2>مؤشرات المكتب</h2>
+<div class="stats">
+<div class="stat"><strong id="farmsCount">0</strong><span>المزارع</span></div>
+<div class="stat"><strong id="barnsCount">0</strong><span>العنابر</span></div>
+<div class="stat"><strong id="cyclesCount">0</strong><span>الدورات النشطة</span></div>
+<div class="stat"><strong id="staffCount">0</strong><span>الموظفون</span></div>
+</div>
 </div>
 
-<div class="panel">
-<h2>🏡 إضافة مزرعة تابعة للمكتب</h2>
-<form id="farmForm">
-<label>اسم المزرعة</label>
-<input id="farmName" required placeholder="اسم المزرعة">
-<label>اسم صاحب المزرعة</label>
-<input id="owner" required placeholder="اسم صاحب المزرعة">
-<label>الموقع</label>
-<input id="location" required placeholder="المحافظة والمركز">
-<label>نوع النشاط</label>
-<select id="activity">
-<option>تسمين</option><option>إنتاج بيض</option><option>أمهات</option><option>تفريخ</option>
-</select>
-<button>إضافة المزرعة</button>
-</form>
-</div>
-
-<div class="panel">
-<h2>👨‍🔬 إضافة مهندس أو عامل</h2>
-<form id="staffForm">
+<div class="card">
+<h2>إضافة موظف للمكتب</h2>
 <label>اسم الموظف</label>
-<input id="staffName" required placeholder="الاسم">
-<label>نوع الحساب</label>
+<input id="staffName" placeholder="اسم الموظف">
+
+<label>نوع الوظيفة</label>
 <select id="staffRole">
-<option value="مهندس">مهندس</option>
+<option value="مهندس">مهندس زراعي</option>
 <option value="عامل">عامل</option>
 </select>
-<label>المزرعة التابعة له</label>
-<select id="staffFarm" required></select>
-<button>إضافة الموظف</button>
-</form>
+
+<label>رقم الهاتف</label>
+<input id="staffPhone" type="tel" placeholder="رقم الهاتف">
+
+<label>التخصص أو الملاحظات</label>
+<input id="staffNotes" placeholder="التخصص أو بيانات إضافية">
+
+<button onclick="addStaff()">إضافة الموظف</button>
 </div>
 
-<div class="panel">
-<h2>📋 المزارع التابعة للمكتب</h2>
-<div class="list" id="farmList">لا توجد مزارع مضافة.</div>
+<div class="card">
+<h2>توزيع المسؤوليات</h2>
+<p class="empty">اختر الموظف والمزرعة أو العنبر أو الدورة التي تريد إسنادها إليه.</p>
+
+<label>الموظف</label>
+<select id="assignStaff"></select>
+
+<label>نوع المسؤولية</label>
+<select id="assignType" onchange="updateTargets()">
+<option value="farm">مزرعة</option>
+<option value="barn">عنبر</option>
+<option value="cycle">دورة</option>
+</select>
+
+<label>الموقع أو الدورة</label>
+<select id="assignTarget"></select>
+
+<button onclick="assignTask()">إسناد المسؤولية</button>
 </div>
 
-<div class="panel">
-<h2>👥 فريق العمل</h2>
-<div id="staffList">لا يوجد موظفون مضافون.</div>
+<div class="card">
+<h2>الموظفون</h2>
+<div id="staffList"></div>
 </div>
 
-<div class="panel">
-<h2>🔔 مركز إشعارات المكتب</h2>
-<p>كل مزرعة لها تنبيهات مستقلة حسب عمر الدورة وحالة العنابر وبياناتها. هنا يظهر ملخص التنبيهات للمكتب، دون خلط تفاصيل المزارع.</p>
-<div id="notices">
-<div class="entry notice">سيظهر هنا ملخص التنبيهات بعد ربط النظام ببيانات المزارع الفعلية.</div>
+<div class="card">
+<h2>المسؤوليات المسندة</h2>
+<div id="assignmentList"></div>
 </div>
+
+<div class="card">
+<h2>متابعة المزارع والدورات</h2>
+<div id="farmList"></div>
 </div>
+
+<div class="card">
+<h2>آخر التسجيلات اليومية</h2>
+<div id="recordsList"></div>
+</div>
+
+<div class="card">
+<h2>آخر الزيارات الفنية</h2>
+<div id="visitsList"></div>
+</div>
+
 </main>
 
-<footer>EL ZAYAT POULTRY — نظام إدارة المكاتب</footer>
-
 <script>
-const farms=[];
-const staff=[];
+let farms=JSON.parse(localStorage.getItem("zayat_farms")||"[]");
+let cycles=JSON.parse(localStorage.getItem("zayat_cycles")||"[]");
+let staff=JSON.parse(localStorage.getItem("zayat_staff")||"[]");
+let assignments=JSON.parse(localStorage.getItem("zayat_assignments")||"[]");
+let records=JSON.parse(localStorage.getItem("zayat_daily_records")||"[]");
+let visits=JSON.parse(localStorage.getItem("zayat_visits")||"[]");
 
-function update(){
- document.getElementById("farmCount").textContent=farms.length;
- document.getElementById("engineerCount").textContent=staff.filter(s=>s.role==="مهندس").length;
- document.getElementById("workerCount").textContent=staff.filter(s=>s.role==="عامل").length;
-
- const farmList=document.getElementById("farmList");
- farmList.innerHTML="";
- farms.forEach((f,i)=>{
-  const card=document.createElement("div");
-  card.className="entry";
-  card.textContent="🏡 "+f.name+" | المالك: "+f.owner+" | الموقع: "+f.location+" | النشاط: "+f.activity;
-  farmList.append(card);
- });
-
- const select=document.getElementById("staffFarm");
- select.innerHTML="";
- farms.forEach((f,i)=>{
-  const option=document.createElement("option");
-  option.value=i;
-  option.textContent=f.name;
-  select.append(option);
- });
-
- const staffList=document.getElementById("staffList");
- staffList.innerHTML="";
- staff.forEach(s=>{
-  const item=document.createElement("div");
-  item.className="entry";
-  item.textContent="👤 "+s.name+" | "+s.role+" | المزرعة: "+s.farm;
-  staffList.append(item);
- });
- if(!farms.length){
-  farmList.textContent="لا توجد مزارع مضافة.";
-  select.innerHTML='<option value="">أضف مزرعة أولًا</option>';
- }
- if(!staff.length)staffList.textContent="لا يوجد موظفون مضافون.";
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
-document.getElementById("farmForm").addEventListener("submit",e=>{
- e.preventDefault();
- farms.push({
-  name:document.getElementById("farmName").value,
-  owner:document.getElementById("owner").value,
-  location:document.getElementById("location").value,
-  activity:document.getElementById("activity").value
- });
- update();
- e.target.reset();
+function save(key,data){
+localStorage.setItem(key,JSON.stringify(data));
+}
+
+function addStaff(){
+let name=document.getElementById("staffName").value.trim();
+let role=document.getElementById("staffRole").value;
+let phone=document.getElementById("staffPhone").value.trim();
+let notes=document.getElementById("staffNotes").value.trim();
+
+if(!name){alert("اكتب اسم الموظف");return;}
+
+staff.push({id:Date.now(),name,role,phone,notes});
+save("zayat_staff",staff);
+
+document.getElementById("staffName").value="";
+document.getElementById("staffPhone").value="";
+document.getElementById("staffNotes").value="";
+
+render();
+alert("تمت إضافة الموظف تجريبيًا");
+}
+
+function updateTargets(){
+let type=document.getElementById("assignType").value;
+let select=document.getElementById("assignTarget");
+let options=[];
+
+if(type==="farm"){
+options=farms.map(f=>({id:f.id,name:f.name}));
+}
+if(type==="barn"){
+options=farms.flatMap(f=>(f.barns||[]).map(b=>({
+id:f.id+"|"+b.id,name:f.name+" - "+b.name
+})));
+}
+if(type==="cycle"){
+options=cycles.map(c=>({id:c.id,name:c.name+" - "+c.farm+" - "+c.barn}));
+}
+
+select.innerHTML=options.length?
+options.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(""):
+'<option value="">لا توجد عناصر مسجلة</option>';
+}
+
+function assignTask(){
+let staffId=document.getElementById("assignStaff").value;
+let type=document.getElementById("assignType").value;
+let target=document.getElementById("assignTarget").value;
+
+if(!staffId||!target){alert("اختر الموظف والمسؤولية");return;}
+
+let person=staff.find(s=>String(s.id)===String(staffId));
+if(!person)return;
+
+if(type==="farm"&&person.role!=="مهندس"){
+alert("إسناد المزرعة يكون للمهندس في هذا النموذج.");
+return;
+}
+
+if((type==="barn"||type==="cycle")&&person.role!=="عامل"&&person.role!=="مهندس"){
+alert("الموظف غير مناسب لهذه المسؤولية.");
+return;
+}
+
+let targetName=document.getElementById("assignTarget").selectedOptions[0].textContent;
+
+assignments.push({
+id:Date.now(),
+staffId:person.id,
+staffName:person.name,
+role:person.role,
+type:type,
+target:target,
+targetName:targetName
 });
 
-document.getElementById("staffForm").addEventListener("submit",e=>{
- e.preventDefault();
- const index=Number(document.getElementById("staffFarm").value);
- if(!farms[index])return;
- staff.push({
-  name:document.getElementById("staffName").value,
-  role:document.getElementById("staffRole").value,
-  farm:farms[index].name
- });
- update();
- e.target.reset();
-});
+save("zayat_assignments",assignments);
+render();
+alert("تم إسناد المسؤولية تجريبيًا");
+}
 
-update();
+function removeAssignment(id){
+if(!confirm("هل تريد إلغاء هذا الإسناد؟"))return;
+assignments=assignments.filter(a=>a.id!==id);
+save("zayat_assignments",assignments);
+render();
+}
+
+function removeStaff(id){
+if(!confirm("هل تريد حذف الموظف؟"))return;
+staff=staff.filter(s=>s.id!==id);
+assignments=assignments.filter(a=>a.staffId!==id);
+save("zayat_staff",staff);
+save("zayat_assignments",assignments);
+render();
+}
+
+function render(){
+farms=JSON.parse(localStorage.getItem("zayat_farms")||"[]");
+cycles=JSON.parse(localStorage.getItem("zayat_cycles")||"[]");
+records=JSON.parse(localStorage.getItem("zayat_daily_records")||"[]");
+visits=JSON.parse(localStorage.getItem("zayat_visits")||"[]");
+
+document.getElementById("farmsCount").textContent=farms.length;
+document.getElementById("barnsCount").textContent=farms.reduce((n,f)=>n+(f.barns||[]).length,0);
+document.getElementById("cyclesCount").textContent=cycles.filter(c=>c.status==="نشطة").length;
+document.getElementById("staffCount").textContent=staff.length;
+
+document.getElementById("assignStaff").innerHTML=staff.length?
+staff.map(s=>`<option value="${s.id}">${esc(s.name)} - ${esc(s.role)}</option>`).join(""):
+'<option value="">أضف موظفًا أولًا</option>';
+
+updateTargets();
+
+document.getElementById("staffList").innerHTML=staff.length?
+staff.map(s=>`
+<div class="item">
+<h3>${esc(s.name)}</h3>
+<span class="tag">${esc(s.role)}</span>
+<p class="info">الهاتف: ${esc(s.phone||"غير مسجل")}<br>ملاحظات: ${esc(s.notes||"لا توجد")}</p>
+<button class="danger" onclick="removeStaff(${s.id})">حذف الموظف</button>
+</div>`).join(""):'<p class="empty">لا يوجد موظفون.</p>';
+
+document.getElementById("assignmentList").innerHTML=assignments.length?
+assignments.map(a=>`
+<div class="item">
+<h3>${esc(a.staffName)}</h3>
+<p class="info">${esc(a.role)}<br>المسؤولية: ${a.type==="farm"?"مزرعة":a.type==="barn"?"عنبر":"دورة"}<br>الموقع: ${esc(a.targetName)}</p>
+<button class="danger" onclick="removeAssignment(${a.id})">إلغاء الإسناد</button>
+</div>`).join(""):'<p class="empty">لا توجد مسؤوليات مسندة.</p>';
+
+document.getElementById("farmList").innerHTML=farms.length?
+farms.map(f=>`
+<div class="item">
+<h3>${esc(f.name)}</h3>
+<p class="info">الموقع: ${esc(f.location||"غير محدد")}<br>عدد العنابر: ${(f.barns||[]).length}</p>
+</div>`).join(""):'<p class="empty">لا توجد مزارع مسجلة.</p>';
+
+document.getElementById("recordsList").innerHTML=records.length?
+records.slice(0,8).map(r=>`
+<div class="item">
+<h3>${esc(r.cycleName)}</h3>
+<p class="info">التاريخ: ${esc(r.date)}<br>النافق: ${esc(r.dead)}<br>العلف: ${esc(r.feed||"غير مسجل")} كجم<br>المياه: ${esc(r.water||"غير مسجلة")} لتر</p>
+</div>`).join(""):'<p class="empty">لا توجد تسجيلات يومية.</p>';
+
+document.getElementById("visitsList").innerHTML=visits.length?
+visits.slice(0,8).map(v=>`
+<div class="item">
+<h3>${esc(v.cycleName)}</h3>
+<p class="info">التاريخ: ${esc(v.date)}<br>الحالة: ${esc(v.condition)}<br>الملاحظة: ${esc(v.problem||"لا توجد")}<br>التوصية: ${esc(v.recommendation||"لا توجد")}</p>
+</div>`).join(""):'<p class="empty">لا توجد زيارات فنية.</p>';
+}
+
+render();
 </script>
 </body>
 </html>
