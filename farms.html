@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إدارة المزارع | الزيات للدواجن</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071525;color:#fff;font-family:Tahoma,Arial}
@@ -21,16 +21,20 @@ h1{font-size:30px}
 .panel{margin:25px 0}
 input,select{width:100%;padding:13px;margin:9px 0 17px;background:#071525;color:white;border:1px solid #36566a;border-radius:9px;font-size:15px}
 label{color:#c9d9df}
-button{background:#d6ad59;color:#102033;border:0;border-radius:9px;padding:13px 20px;font-weight:bold;cursor:pointer}
+button{background:#d6ad59;color:#102033;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px}
 button:hover{opacity:.85}
-.farms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.farms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
 .farm h3{color:#e5bd69}
 .farm p{color:#b5c8d0;line-height:1.8}
 .tag{display:inline-block;background:#174b43;color:#8de0b9;padding:6px 10px;border-radius:20px;font-size:12px}
+.barn-list{margin-top:15px;border-top:1px solid #29485a;padding-top:12px}
+.barn-item{background:#071525;padding:12px;border-radius:9px;margin:8px 0;color:#d7e5eb;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.barn-item small{color:#8de0b9}
 .empty{color:#a9c0cc;text-align:center;padding:25px}
 footer{text-align:center;color:#8ba6b5;padding:25px;border-top:1px solid #29485a;margin-top:50px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -39,47 +43,63 @@ footer{text-align:center;color:#8ba6b5;padding:25px;border-top:1px solid #29485a
 </header>
 
 <main>
- <h1>🏡 إدارة المزارع</h1>
- <p class="sub">من هنا تبدأ إدارة مزارعك وعنابرك ومتابعة دورات الإنتاج في مكان واحد.</p>
 
- <div class="stats">
-  <div class="stat"><small>إجمالي المزارع</small><strong id="farmCount">0</strong></div>
-  <div class="stat"><small>إجمالي العنابر</small><strong id="barnCount">0</strong></div>
-  <div class="stat"><small>حالة النظام</small><strong style="font-size:18px">تجريبي</strong></div>
+<h1>🏡 إدارة المزارع</h1>
+<p class="sub">إدارة المزارع والعنابر التابعة للزيات في مكان واحد.</p>
+
+<div class="stats">
+ <div class="stat">
+  <small>إجمالي المزارع</small>
+  <strong id="farmCount">0</strong>
  </div>
 
- <div class="panel">
-  <h2>➕ إضافة مزرعة جديدة</h2>
-  <form id="farmForm">
-   <label>اسم المزرعة</label>
-   <input id="farmName" placeholder="مثال: مزرعة الأمل" required>
-
-   <label>اسم صاحب المزرعة</label>
-   <input id="owner" placeholder="اسم المالك" required>
-
-   <label>المحافظة / المركز</label>
-   <input id="location" placeholder="مثال: الفيوم - طامية" required>
-
-   <label>عدد العنابر</label>
-   <input id="barns" type="number" min="1" max="100" placeholder="عدد العنابر" required>
-
-   <label>نوع النشاط</label>
-   <select id="activity">
-    <option value="تسمين">تسمين</option>
-    <option value="إنتاج بيض">إنتاج بيض</option>
-    <option value="أمهات">أمهات</option>
-    <option value="تفريخ">تفريخ</option>
-    <option value="أخرى">أخرى</option>
-   </select>
-
-   <button type="submit">حفظ بيانات المزرعة</button>
-  </form>
+ <div class="stat">
+  <small>إجمالي العنابر</small>
+  <strong id="barnCount">0</strong>
  </div>
 
- <h2>📋 المزارع المسجلة</h2>
- <div class="farms" id="farmList">
-  <div class="empty">لم تتم إضافة أي مزرعة حتى الآن.</div>
+ <div class="stat">
+  <small>حالة النظام</small>
+  <strong style="font-size:18px">تجريبي</strong>
  </div>
+</div>
+
+<div class="panel">
+ <h2>➕ إضافة مزرعة جديدة</h2>
+
+ <form id="farmForm">
+
+  <label>اسم المزرعة</label>
+  <input id="farmName" placeholder="مثال: مزرعة الأمل" required>
+
+  <label>اسم صاحب المزرعة</label>
+  <input id="owner" placeholder="اسم المالك" required>
+
+  <label>المحافظة / المركز</label>
+  <input id="location" placeholder="مثال: الفيوم - طامية" required>
+
+  <label>عدد العنابر</label>
+  <input id="barns" type="number" min="1" max="100" placeholder="عدد العنابر" required>
+
+  <label>نوع النشاط</label>
+  <select id="activity">
+   <option value="تسمين">تسمين</option>
+   <option value="إنتاج بيض">إنتاج بيض</option>
+   <option value="أمهات">أمهات</option>
+   <option value="تفريخ">تفريخ</option>
+   <option value="أخرى">أخرى</option>
+  </select>
+
+  <button type="submit">حفظ بيانات المزرعة</button>
+ </form>
+</div>
+
+<h2>📋 المزارع المسجلة</h2>
+
+<div class="farms" id="farmList">
+ <div class="empty">لم تتم إضافة أي مزرعة حتى الآن.</div>
+</div>
+
 </main>
 
 <footer>
@@ -87,33 +107,122 @@ footer{text-align:center;color:#8ba6b5;padding:25px;border-top:1px solid #29485a
 </footer>
 
 <script>
-let farms=[];
+
+const STORAGE_KEY = "zayat_farms";
+
+let farms = [];
+
+try {
+ farms = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+} catch(e) {
+ farms = [];
+}
+
+farms = farms.map((farm,index)=>{
+
+ let barnList = Array.isArray(farm.barns)
+  ? farm.barns
+  : [];
+
+ if(barnList.length === 0 && Number(farm.barns) > 0){
+  barnList = Array.from(
+   {length:Number(farm.barns)},
+   (_,i)=>({
+    id:"barn_"+Date.now()+"_"+i,
+    name:"عنبر "+(i+1),
+    status:"نشط"
+   })
+  );
+ }
+
+ return {
+  id:farm.id || "farm_"+Date.now()+"_"+index,
+  name:farm.name || "",
+  owner:farm.owner || "",
+  location:farm.location || "",
+  activity:farm.activity || "",
+  barns:barnList
+ };
+
+});
+
+function saveFarms(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(farms));
+}
 
 document.getElementById("farmForm").addEventListener("submit",function(e){
+
  e.preventDefault();
 
+ const name=document.getElementById("farmName").value.trim();
+ const owner=document.getElementById("owner").value.trim();
+ const location=document.getElementById("location").value.trim();
+ const barnCount=Number(document.getElementById("barns").value);
+ const activity=document.getElementById("activity").value;
+
  const farm={
-  name:document.getElementById("farmName").value,
-  owner:document.getElementById("owner").value,
-  location:document.getElementById("location").value,
-  barns:Number(document.getElementById("barns").value),
-  activity:document.getElementById("activity").value
+  id:"farm_"+Date.now(),
+  name:name,
+  owner:owner,
+  location:location,
+  activity:activity,
+
+  barns:Array.from({length:barnCount},(_,i)=>({
+   id:"barn_"+Date.now()+"_"+i,
+   name:"عنبر "+(i+1),
+   status:"نشط"
+  }))
  };
 
  farms.push(farm);
+
+ saveFarms();
  renderFarms();
+
  this.reset();
+
 });
 
+function addBarn(farmId){
+
+ const farm=farms.find(f=>f.id===farmId);
+
+ if(!farm)return;
+
+ const nextNumber=farm.barns.length+1;
+
+ farm.barns.push({
+  id:"barn_"+Date.now(),
+  name:"عنبر "+nextNumber,
+  status:"نشط"
+ });
+
+ saveFarms();
+ renderFarms();
+
+}
+
 function renderFarms(){
+
  const list=document.getElementById("farmList");
+
  document.getElementById("farmCount").textContent=farms.length;
- document.getElementById("barnCount").textContent=
- farms.reduce((sum,f)=>sum+f.barns,0);
+
+ const totalBarns=farms.reduce(
+  (sum,f)=>sum+f.barns.length,0
+ );
+
+ document.getElementById("barnCount").textContent=totalBarns;
 
  list.innerHTML="";
 
- farms.forEach((farm,index)=>{
+ if(farms.length===0){
+  list.innerHTML='<div class="empty">لم تتم إضافة أي مزرعة حتى الآن.</div>';
+  return;
+ }
+
+ farms.forEach(farm=>{
+
   const card=document.createElement("div");
   card.className="farm";
 
@@ -124,17 +233,54 @@ function renderFarms(){
   details.textContent=
    "المالك: "+farm.owner+
    " | الموقع: "+farm.location+
-   " | العنابر: "+farm.barns+
    " | النشاط: "+farm.activity;
 
   const tag=document.createElement("span");
   tag.className="tag";
-  tag.textContent="مضافة تجريبيًا";
+  tag.textContent=farm.barns.length+" عنبر";
 
-  card.append(title,details,tag);
+  const barnSection=document.createElement("div");
+  barnSection.className="barn-list";
+
+  const barnTitle=document.createElement("h4");
+  barnTitle.textContent="عنابر المزرعة";
+
+  barnSection.appendChild(barnTitle);
+
+  farm.barns.forEach(barn=>{
+
+   const item=document.createElement("div");
+   item.className="barn-item";
+
+   const name=document.createElement("span");
+   name.textContent="🏠 "+barn.name;
+
+   const status=document.createElement("small");
+   status.textContent=barn.status;
+
+   item.append(name,status);
+   barnSection.appendChild(item);
+
+  });
+
+  const addButton=document.createElement("button");
+  addButton.textContent="+ إضافة عنبر جديد";
+
+  addButton.addEventListener("click",()=>{
+   addBarn(farm.id);
+  });
+
+  card.append(title,details,tag,barnSection,addButton);
+
   list.appendChild(card);
+
  });
+
 }
+
+renderFarms();
+
 </script>
+
 </body>
 </html>
