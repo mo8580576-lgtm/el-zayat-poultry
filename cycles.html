@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إدارة الدورات | الزيات للدواجن</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#081522;color:#edf5f5;font-family:Tahoma,Arial}
@@ -25,42 +25,50 @@ button{border:0;border-radius:9px;padding:11px 16px;background:#16aa9b;color:whi
 .tag{display:inline-block;background:#193d4b;color:#f0c66b;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
 .task{border-top:1px solid #345467;padding:10px 0;font-size:13px;line-height:1.8}
 .empty{color:#9eb6c2;font-size:13px;line-height:1.8}
+.note{background:#193d4b;padding:12px;border-radius:9px;color:#b9d5df;font-size:13px;line-height:1.8}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>EL ZAYAT POULTRY</h1>
-<p>إدارة الدورات وربطها ببرامج التربية المركزية</p>
+<p>إدارة الدورات وربطها بالمزارع والعنابر والبرامج المركزية</p>
 </header>
 
 <main>
 
 <div class="card">
-<h2>إضافة دورة جديدة</h2>
+<h2>➕ إضافة دورة جديدة</h2>
 
 <label>اسم الدورة</label>
 <input id="cycleName" placeholder="مثال: دورة تسمين رقم 1">
 
-<label>اسم المزرعة</label>
-<input id="farmName" placeholder="اسم المزرعة">
+<label>المزرعة</label>
+<select id="farmId" onchange="loadBarns()">
+<option value="">اختر المزرعة</option>
+</select>
 
-<label>اسم العنبر</label>
-<input id="barnName" placeholder="اسم العنبر">
+<label>العنبر</label>
+<select id="barnId">
+<option value="">اختر العنبر</option>
+</select>
 
 <label>نوع الإنتاج</label>
 <select id="production">
-<option>تسمين</option>
-<option>بياض</option>
-<option>أمهات</option>
-<option>أخرى</option>
+<option value="تسمين">تسمين</option>
+<option value="إنتاج بيض">إنتاج بيض</option>
+<option value="أمهات">أمهات</option>
+<option value="تفريخ">تفريخ</option>
+<option value="أخرى">أخرى</option>
 </select>
 
 <label>برنامج التربية المركزي</label>
 <select id="programId">
 <option value="">اختر البرنامج</option>
 </select>
-<p class="empty">البرامج الموجودة هنا يتم جلبها من مكتبة البرامج المركزية.</p>
+
+<p class="empty">الدورة ستستخدم البرنامج المركزي وتحسب عمرها بصورة مستقلة.</p>
 
 <label>تاريخ استقبال الكتاكيت</label>
 <input type="date" id="startDate">
@@ -78,59 +86,175 @@ button{border:0;border-radius:9px;padding:11px 16px;background:#16aa9b;color:whi
 <textarea id="notes" placeholder="أي بيانات إضافية عن الدورة"></textarea>
 
 <button onclick="addCycle()">حفظ الدورة</button>
+
 </div>
 
 <div class="card">
-<h2>الدورات الحالية</h2>
+<h2>📋 الدورات الحالية</h2>
 <div id="cycleList"></div>
 </div>
 
 </main>
 
 <script>
-let programs=JSON.parse(localStorage.getItem("zayat_programs")||"[]");
-let cycles=JSON.parse(localStorage.getItem("zayat_cycles")||"[]");
+
+const FARM_KEY="zayat_farms";
+const PROGRAM_KEY="zayat_programs";
+const CYCLE_KEY="zayat_cycles";
+
+let farms=[];
+let programs=[];
+let cycles=[];
+
+function readData(key){
+try{
+return JSON.parse(localStorage.getItem(key)||"[]");
+}catch(e){
+return [];
+}
+}
+
+function saveCycles(){
+localStorage.setItem(CYCLE_KEY,JSON.stringify(cycles));
+}
 
 function escapeHTML(value){
 return String(value??"").replace(/[&<>"']/g,function(c){
-return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
 });
+}
+
+function loadData(){
+farms=readData(FARM_KEY);
+programs=readData(PROGRAM_KEY);
+cycles=readData(CYCLE_KEY);
+}
+
+function loadFarms(){
+
+let select=document.getElementById("farmId");
+
+select.innerHTML='<option value="">اختر المزرعة</option>';
+
+farms.forEach(farm=>{
+select.innerHTML+=`
+<option value="${escapeHTML(farm.id)}">
+${escapeHTML(farm.name)}
+</option>`;
+});
+
+if(!farms.length){
+select.innerHTML='<option value="">لا توجد مزارع مسجلة</option>';
+}
+
+loadBarns();
+
+}
+
+function loadBarns(){
+
+let farmId=document.getElementById("farmId").value;
+let select=document.getElementById("barnId");
+
+select.innerHTML='<option value="">اختر العنبر</option>';
+
+let farm=farms.find(f=>String(f.id)===String(farmId));
+
+if(!farm)return;
+
+let barns=Array.isArray(farm.barns)?farm.barns:[];
+
+barns.forEach(barn=>{
+
+select.innerHTML+=`
+<option value="${escapeHTML(barn.id)}">
+${escapeHTML(barn.name)}
+</option>`;
+
+});
+
+if(!barns.length){
+select.innerHTML='<option value="">لا توجد عنابر بهذه المزرعة</option>';
+}
+
 }
 
 function loadPrograms(){
+
 let select=document.getElementById("programId");
+
 select.innerHTML='<option value="">اختر البرنامج</option>';
 
-programs.forEach(p=>{
-select.innerHTML+=`<option value="${p.id}">${escapeHTML(p.name)}</option>`;
+programs.forEach(program=>{
+
+select.innerHTML+=`
+<option value="${escapeHTML(program.id)}">
+${escapeHTML(program.name)}
+</option>`;
+
 });
 
 if(!programs.length){
-select.innerHTML='<option value="">لا توجد برامج - أضف برنامجًا أولًا</option>';
+select.innerHTML='<option value="">أضف برنامجًا أولًا</option>';
 }
+
 }
 
 function calculateAge(cycle){
+
 let start=new Date(cycle.startDate+"T00:00:00");
+
 let today=new Date();
 today.setHours(0,0,0,0);
+
 let difference=Math.floor((today-start)/86400000);
 
-if(isNaN(difference))return cycle.startAge;
+if(isNaN(difference))return Number(cycle.startAge)||0;
+
 return Number(cycle.startAge)+difference;
+
 }
 
 function addCycle(){
-let name=document.getElementById("cycleName").value.trim();
-let farm=document.getElementById("farmName").value.trim();
-let barn=document.getElementById("barnName").value.trim();
-let programId=document.getElementById("programId").value;
-let startDate=document.getElementById("startDate").value;
-let birdCount=document.getElementById("birdCount").value;
-let startAge=Number(document.getElementById("startAge").value);
 
-if(!name||!farm||!barn||!programId||!startDate||!birdCount){
-alert("أكمل البيانات الأساسية واختَر برنامج التربية");
+let name=document.getElementById("cycleName").value.trim();
+let farmId=document.getElementById("farmId").value;
+let barnId=document.getElementById("barnId").value;
+let programId=document.getElementById("programId").value;
+
+let startDate=document.getElementById("startDate").value;
+let startAge=Number(document.getElementById("startAge").value);
+let birdCount=Number(document.getElementById("birdCount").value);
+
+let farm=farms.find(f=>String(f.id)===String(farmId));
+
+if(!farm){
+alert("اختر مزرعة مسجلة أولًا");
+return;
+}
+
+let barn=(farm.barns||[]).find(b=>String(b.id)===String(barnId));
+
+if(!barn){
+alert("اختر عنبرًا تابعًا للمزرعة");
+return;
+}
+
+let program=programs.find(p=>String(p.id)===String(programId));
+
+if(!program){
+alert("اختر برنامج تربية موجودًا");
+return;
+}
+
+if(!name||!startDate||!birdCount){
+alert("أكمل البيانات الأساسية");
 return;
 }
 
@@ -139,14 +263,14 @@ alert("أدخل عمرًا صحيحًا عند الاستقبال");
 return;
 }
 
-let program=programs.find(p=>String(p.id)===String(programId));
-if(!program){
-alert("البرنامج المختار غير موجود. حدّث الصفحة وحاول مرة أخرى.");
+if(!Number.isInteger(birdCount)||birdCount<1){
+alert("أدخل عدد طيور صحيحًا");
 return;
 }
 
 let today=new Date();
 today.setHours(0,0,0,0);
+
 let received=new Date(startDate+"T00:00:00");
 
 if(received>today){
@@ -154,50 +278,80 @@ alert("تاريخ الاستقبال لا يمكن أن يكون في المست
 return;
 }
 
-cycles.push({
+let cycle={
+
 id:Date.now(),
+
 name:name,
-farm:farm,
-barn:barn,
+
+farmId:farm.id,
+farm:farm.name,
+
+barnId:barn.id,
+barn:barn.name,
+
 production:document.getElementById("production").value,
+
 programId:programId,
+
 startDate:startDate,
 startAge:startAge,
-birdCount:Number(birdCount),
-supplier:document.getElementById("supplier").value,
-notes:document.getElementById("notes").value,
-status:"نشطة"
-});
 
-localStorage.setItem("zayat_cycles",JSON.stringify(cycles));
+birdCount:birdCount,
+
+supplier:document.getElementById("supplier").value.trim(),
+
+notes:document.getElementById("notes").value.trim(),
+
+status:"نشطة"
+
+};
+
+cycles.push(cycle);
+
+saveCycles();
 
 document.getElementById("cycleName").value="";
-document.getElementById("farmName").value="";
-document.getElementById("barnName").value="";
+document.getElementById("startDate").value="";
+document.getElementById("startAge").value=1;
 document.getElementById("birdCount").value="";
 document.getElementById("supplier").value="";
 document.getElementById("notes").value="";
 
 renderCycles();
-alert("تم حفظ الدورة في النسخة التجريبية");
+
+alert("تم حفظ الدورة وربطها بالمزرعة والعنبر تجريبيًا");
+
 }
 
 function finishCycle(id){
-let cycle=cycles.find(c=>c.id===id);
+
+let cycle=cycles.find(c=>String(c.id)===String(id));
+
 if(!cycle)return;
+
+if(!confirm("هل تريد إنهاء هذه الدورة؟"))return;
+
 cycle.status="منتهية";
-localStorage.setItem("zayat_cycles",JSON.stringify(cycles));
+
+saveCycles();
 renderCycles();
+
 }
 
 function deleteCycle(id){
+
 if(!confirm("هل تريد حذف هذه الدورة؟"))return;
-cycles=cycles.filter(c=>c.id!==id);
-localStorage.setItem("zayat_cycles",JSON.stringify(cycles));
+
+cycles=cycles.filter(c=>String(c.id)!==String(id));
+
+saveCycles();
 renderCycles();
+
 }
 
 function renderCycles(){
+
 let list=document.getElementById("cycleList");
 
 if(!cycles.length){
@@ -206,48 +360,87 @@ return;
 }
 
 list.innerHTML=cycles.map(c=>{
+
 let age=calculateAge(c);
-let program=programs.find(p=>String(p.id)===String(c.programId));
-let tasks=program?program.tasks.filter(t=>Number(t.day)===age):[];
+
+let program=programs.find(
+p=>String(p.id)===String(c.programId)
+);
+
+let tasks=program&&Array.isArray(program.tasks)
+?program.tasks.filter(t=>Number(t.day)===age)
+:[];
 
 return `
+
 <div class="cycle">
+
 <h3>${escapeHTML(c.name)}</h3>
+
 <span class="tag">${escapeHTML(c.status)}</span>
 <span class="tag">${escapeHTML(c.production)}</span>
 
 <p class="info">
+
 المزرعة: ${escapeHTML(c.farm)}<br>
+
 العنبر: ${escapeHTML(c.barn)}<br>
+
 تاريخ الاستقبال: ${escapeHTML(c.startDate)}<br>
+
 عدد الطيور عند الاستقبال: ${escapeHTML(c.birdCount)}<br>
+
 البرنامج: ${escapeHTML(program?program.name:"البرنامج غير موجود")}<br>
+
 المورد: ${escapeHTML(c.supplier||"غير محدد")}<br>
-العمر الحالي: <strong style="color:#2dd4bf">${age} يوم</strong><br>
+
+العمر الحالي:
+<strong style="color:#2dd4bf">${age} يوم</strong><br>
+
 الملاحظات: ${escapeHTML(c.notes||"لا توجد")}
+
 </p>
 
 <h4 style="color:#f0c66b">تعليمات البرنامج لهذا العمر</h4>
 
-${!program?'<p class="empty">تعذر العثور على البرنامج المرتبط بالدورة.</p>':
-tasks.length?tasks.map(t=>`
+${!program?
+'<p class="empty">تعذر العثور على البرنامج المرتبط بالدورة.</p>':
+
+tasks.length?
+tasks.map(t=>`
 <div class="task">
 <strong>${escapeHTML(t.type)} - ${escapeHTML(t.title)}</strong><br>
 ${escapeHTML(t.details)}
 </div>`).join(""):
+
 '<p class="empty">لا توجد تعليمات مسجلة لهذا العمر في البرنامج المركزي.</p>'}
 
-${c.status==="نشطة"?`<button class="secondary" onclick="finishCycle(${c.id})">إنهاء الدورة</button>`:""}
-<button class="danger" onclick="deleteCycle(${c.id})">حذف الدورة</button>
+${c.status==="نشطة"?
+`<button class="secondary" onclick="finishCycle('${c.id}')">إنهاء الدورة</button>`:""}
+
+<button class="danger" onclick="deleteCycle('${c.id}')">حذف الدورة</button>
+
 </div>
+
 `;
+
 }).join("");
+
 }
 
+loadData();
+loadFarms();
 loadPrograms();
 renderCycles();
 
-setInterval(renderCycles,60000);
+setInterval(()=>{
+loadData();
+loadFarms();
+loadPrograms();
+renderCycles();
+},60000);
+
 </script>
+
 </body>
 </html>
