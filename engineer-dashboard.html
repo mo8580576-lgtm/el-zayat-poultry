@@ -1,258 +1,270 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة مهندس المزرعة | الزيات للدواجن</title>
+<title>لوحة المهندس | الزيات للدواجن</title>
 <style>
-:root{
-  --navy:#0b1728;
-  --panel:#14243a;
-  --panel2:#1b3049;
-  --teal:#19c6b2;
-  --gold:#e8b957;
-  --white:#f4f7fb;
-  --muted:#9aabc0;
-  --red:#ff6b6b;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:var(--navy);
-  color:var(--white);
-}
-header{
-  padding:22px;
-  background:#101f33;
-  border-bottom:1px solid #29415b;
-}
-.brand{color:var(--teal);font-size:14px;font-weight:bold}
-h1{font-size:23px;margin:12px 0 5px}
-.subtitle{color:var(--muted);font-size:13px}
-.container{padding:18px;max-width:1100px;margin:auto}
-.welcome{
-  background:linear-gradient(120deg,#183b50,#14243a);
-  border:1px solid #28536a;
-  border-radius:18px;
-  padding:20px;
-  margin-bottom:18px;
-}
-.welcome h2{margin:0 0 9px;font-size:19px}
-.welcome p{color:#c4d5e4;font-size:13px;line-height:1.8;margin:0}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  margin-bottom:22px;
-}
-.stat,.card{
-  background:var(--panel);
-  border:1px solid #263d57;
-  border-radius:15px;
-  padding:16px;
-}
-.stat span{color:var(--muted);font-size:12px}
-.stat strong{display:block;font-size:25px;margin-top:9px;color:var(--teal)}
-.section-title{
-  font-size:18px;
-  margin:25px 0 13px;
-}
-.card{margin-bottom:12px}
-.card h3{font-size:16px;margin:0 0 9px}
-.info{font-size:13px;color:var(--muted);line-height:2}
-.tag{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  background:#174c4b;
-  color:#68e5d4;
-  font-size:11px;
-  margin-bottom:10px;
-}
-button{
-  border:0;
-  border-radius:10px;
-  padding:12px 15px;
-  background:var(--teal);
-  color:#062329;
-  font-weight:bold;
-  font-size:13px;
-  cursor:pointer;
-  margin-top:10px;
-}
-.secondary{background:#263e58;color:white}
-.notice{
-  border-right:3px solid var(--gold);
-  background:#1b2c40;
-  padding:13px;
-  border-radius:10px;
-  margin-bottom:10px;
-  font-size:13px;
-  line-height:1.8;
-}
-label{display:block;font-size:13px;margin:13px 0 6px;color:#c7d5e5}
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  border-radius:9px;
-  border:1px solid #38516d;
-  background:#0e1c2e;
-  color:white;
-  font-size:14px;
-}
-textarea{min-height:85px;resize:vertical}
-.form-card{display:none}
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:11px;
-}
-@media(min-width:650px){
-  .stats{grid-template-columns:repeat(4,1fr)}
-}
+body{margin:0;background:#081522;color:#edf5f5;font-family:Tahoma,Arial}
+header{padding:24px 18px;background:#102638;border-bottom:2px solid #18b6a4}
+header h1{margin:0;color:#29d5c0;font-size:24px}
+header p{color:#b5c9d2;font-size:13px}
+main{max-width:950px;margin:auto;padding:18px}
+.card{background:#102638;border:1px solid #244454;border-radius:15px;padding:18px;margin:15px 0}
+h2{font-size:19px;color:#f0c66b;margin-top:0}
+label{display:block;margin:12px 0 6px;color:#c6d8df;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #365568;background:#091b29;color:white;font-size:15px}
+textarea{min-height:75px}
+button{border:0;border-radius:9px;padding:11px 15px;background:#16aa9b;color:white;font-weight:bold;margin:7px 4px 0 0;cursor:pointer}
+.secondary{background:#344d5c}
+.danger{background:#a94343}
+.item{background:#0b1d2b;border:1px solid #345467;border-radius:12px;padding:15px;margin:12px 0}
+.item h3{color:#29d5c0;margin-top:0}
+.info{color:#c3d4dc;font-size:13px;line-height:1.9}
+.tag{display:inline-block;background:#193d4b;color:#f0c66b;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0b1d2b;padding:14px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#29d5c0}
+.stat span{font-size:12px;color:#b5c9d2}
+.empty{color:#9eb6c2;font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">EL ZAYAT POULTRY</div>
-  <h1>لوحة مهندس المزرعة</h1>
-  <div class="subtitle">المتابعة الفنية والإشراف على المزارع والعنابر</div>
+<h1>EL ZAYAT POULTRY</h1>
+<p>لوحة المهندس الزراعي | المتابعة الفنية</p>
 </header>
 
-<main class="container">
+<main>
 
-  <section class="welcome">
-    <h2>أهلاً بك في لوحة المهندس</h2>
-    <p>تابع المزارع والعنابر المسندة إليك، راجع أداء الدورات، وسجل ملاحظاتك وتقارير الزيارات الفنية من مكان واحد.</p>
-  </section>
+<div class="card">
+<h2>ملخص المتابعة</h2>
+<div class="stats">
+<div class="stat"><strong id="cyclesCount">0</strong><span>الدورات النشطة</span></div>
+<div class="stat"><strong id="recordsCount">0</strong><span>التسجيلات اليومية</span></div>
+<div class="stat"><strong id="visitsCount">0</strong><span>الزيارات الفنية</span></div>
+</div>
+</div>
 
-  <section class="stats">
-    <div class="stat">
-      <span>المزارع المسندة</span>
-      <strong>0</strong>
-    </div>
-    <div class="stat">
-      <span>العنابر المسندة</span>
-      <strong>0</strong>
-    </div>
-    <div class="stat">
-      <span>الدورات النشطة</span>
-      <strong>0</strong>
-    </div>
-    <div class="stat">
-      <span>التنبيهات</span>
-      <strong>0</strong>
-    </div>
-  </section>
+<div class="card">
+<h2>الدورات والمزارع</h2>
+<div id="cycleList"></div>
+</div>
 
-  <h2 class="section-title">المزارع المسندة إليّ</h2>
+<div class="card">
+<h2>مراجعة التسجيلات اليومية</h2>
+<label>اختيار الدورة</label>
+<select id="recordFilter" onchange="renderRecords()">
+<option value="all">كل الدورات</option>
+</select>
+<div id="recordList"></div>
+</div>
 
-  <div class="card">
-    <span class="tag">نموذج تجريبي</span>
-    <h3>لا توجد مزارع مضافة حتى الآن</h3>
-    <div class="info">ستظهر هنا المزارع التي يقوم مدير المكتب أو صاحب المزرعة بإسنادها إليك.</div>
-  </div>
+<div class="card">
+<h2>تسجيل زيارة فنية</h2>
 
-  <h2 class="section-title">مركز التنبيهات الفنية</h2>
+<label>الدورة</label>
+<select id="visitCycle"></select>
 
-  <div class="notice">
-    <strong>تنبيهات المزارع</strong><br>
-    ستظهر هنا التنبيهات الخاصة بالمزارع والعنابر المسندة إليك فقط، وفق حالة كل دورة وعمرها.
-  </div>
+<label>تاريخ الزيارة</label>
+<input type="date" id="visitDate">
 
-  <div class="notice">
-    <strong>متابعة المهام</strong><br>
-    ستظهر هنا المهام المطلوبة منك ومواعيد الزيارات والتقارير.
-  </div>
+<label>حالة العنبر</label>
+<select id="condition">
+<option>جيدة</option>
+<option>تحتاج متابعة</option>
+<option>مشكلة فنية</option>
+<option>حالة طارئة</option>
+</select>
 
-  <h2 class="section-title">أدوات المهندس</h2>
+<label>المشكلة أو الملاحظة الفنية</label>
+<textarea id="problem" placeholder="اكتب ما لاحظته أثناء الزيارة"></textarea>
 
-  <div class="card">
-    <h3>تقرير زيارة فنية</h3>
-    <div class="info">سجل نتائج الزيارة والملاحظات والتوصيات الخاصة بالمزرعة.</div>
-    <button onclick="showForm()">إنشاء تقرير زيارة</button>
-  </div>
+<label>التوصيات الفنية</label>
+<textarea id="recommendation" placeholder="اكتب التوصيات والإجراءات المقترحة"></textarea>
 
-  <div class="card">
-    <h3>متابعة دورة تربية</h3>
-    <div class="info">مراجعة بيانات الدورة ومتابعة الأداء الفني للعنبر.</div>
-    <button class="secondary" onclick="alert('سيتم ربط متابعة الدورات ببيانات المزارع لاحقاً.')">متابعة دورة</button>
-  </div>
+<label>المتابعة المطلوبة</label>
+<select id="followup">
+<option>لا توجد متابعة إضافية</option>
+<option>متابعة يومية</option>
+<option>متابعة بعد 24 ساعة</option>
+<option>متابعة بعد 48 ساعة</option>
+<option>متابعة عاجلة</option>
+</select>
 
-  <div class="card">
-    <h3>مراجعة التسجيل اليومي</h3>
-    <div class="info">مراجعة بيانات النافق والعلف والمياه والأوزان ودرجات الحرارة والرطوبة.</div>
-    <button class="secondary" onclick="alert('سيتم ربط السجلات اليومية بقاعدة البيانات لاحقاً.')">مراجعة السجلات</button>
-  </div>
+<button onclick="saveVisit()">حفظ الزيارة الفنية</button>
+</div>
 
-  <section class="card form-card" id="visitForm">
-    <h3>تقرير زيارة فنية جديد</h3>
-
-    <label>اسم المزرعة</label>
-    <input id="farmName" placeholder="اكتب اسم المزرعة">
-
-    <label>اسم العنبر</label>
-    <input id="barnName" placeholder="اكتب اسم العنبر">
-
-    <label>تاريخ الزيارة</label>
-    <input id="visitDate" type="date">
-
-    <label>حالة العنبر</label>
-    <select id="barnStatus">
-      <option>جيدة</option>
-      <option>تحتاج متابعة</option>
-      <option>توجد مشكلة</option>
-    </select>
-
-    <label>الملاحظات الفنية</label>
-    <textarea id="notes" placeholder="اكتب ملاحظاتك أثناء الزيارة"></textarea>
-
-    <label>التوصيات</label>
-    <textarea id="recommendations" placeholder="اكتب التوصيات والإجراءات المطلوبة"></textarea>
-
-    <button onclick="saveReport()">حفظ التقرير على هذا الجهاز</button>
-    <button class="secondary" onclick="hideForm()">إغلاق</button>
-    <div id="result" class="info"></div>
-  </section>
+<div class="card">
+<h2>سجل الزيارات الفنية</h2>
+<div id="visitList"></div>
+</div>
 
 </main>
 
-<footer>
-  EL ZAYAT POULTRY — نظام إدارة ومتابعة صناعة الدواجن
-</footer>
-
 <script>
-function showForm(){
-  document.getElementById('visitForm').style.display='block';
-  document.getElementById('visitForm').scrollIntoView({behavior:'smooth'});
-}
-function hideForm(){
-  document.getElementById('visitForm').style.display='none';
-}
-function saveReport(){
-  const farm=document.getElementById('farmName').value.trim();
-  const barn=document.getElementById('barnName').value.trim();
-  const date=document.getElementById('visitDate').value;
-  const status=document.getElementById('barnStatus').value;
-  const notes=document.getElementById('notes').value.trim();
-  const recommendations=document.getElementById('recommendations').value.trim();
+let cycles=JSON.parse(localStorage.getItem("zayat_cycles")||"[]");
+let records=JSON.parse(localStorage.getItem("zayat_daily_records")||"[]");
+let visits=JSON.parse(localStorage.getItem("zayat_visits")||"[]");
 
-  if(!farm || !barn || !date){
-    alert('من فضلك اكتب اسم المزرعة والعنبر وتاريخ الزيارة.');
-    return;
-  }
-
-  const report={farm,barn,date,status,notes,recommendations};
-  let reports=JSON.parse(localStorage.getItem('engineerReports')||'[]');
-  reports.push(report);
-  localStorage.setItem('engineerReports',JSON.stringify(reports));
-
-  document.getElementById('result').innerText='تم حفظ التقرير على هذا الجهاز بشكل تجريبي.';
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
+
+function loadData(){
+cycles=JSON.parse(localStorage.getItem("zayat_cycles")||"[]");
+records=JSON.parse(localStorage.getItem("zayat_daily_records")||"[]");
+visits=JSON.parse(localStorage.getItem("zayat_visits")||"[]");
+
+document.getElementById("cyclesCount").textContent=
+cycles.filter(c=>c.status==="نشطة").length;
+document.getElementById("recordsCount").textContent=records.length;
+document.getElementById("visitsCount").textContent=visits.length;
+
+let options='<option value="">اختر الدورة</option>';
+cycles.filter(c=>c.status==="نشطة").forEach(c=>{
+options+=`<option value="${c.id}">${esc(c.name)} - ${esc(c.farm)}</option>`;
+});
+
+document.getElementById("visitCycle").innerHTML=options;
+document.getElementById("recordFilter").innerHTML=
+'<option value="all">كل الدورات</option>'+
+cycles.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+
+renderCycles();
+renderRecords();
+renderVisits();
+}
+
+function renderCycles(){
+let box=document.getElementById("cycleList");
+let active=cycles.filter(c=>c.status==="نشطة");
+
+if(!active.length){
+box.innerHTML='<p class="empty">لا توجد دورات نشطة.</p>';
+return;
+}
+
+box.innerHTML=active.map(c=>`
+<div class="item">
+<h3>${esc(c.name)}</h3>
+<span class="tag">${esc(c.production)}</span>
+<p class="info">
+المزرعة: ${esc(c.farm)}<br>
+العنبر: ${esc(c.barn)}<br>
+عدد الطيور عند الاستقبال: ${esc(c.birdCount)}<br>
+تاريخ الاستقبال: ${esc(c.startDate)}
+</p>
+</div>
+`).join("");
+}
+
+function renderRecords(){
+let selected=document.getElementById("recordFilter").value;
+let filtered=records.filter(r=>
+selected==="all"||String(r.cycleId)===selected
+);
+
+let box=document.getElementById("recordList");
+
+if(!filtered.length){
+box.innerHTML='<p class="empty">لا توجد تسجيلات لهذه الدورة.</p>';
+return;
+}
+
+box.innerHTML=filtered.map(r=>`
+<div class="item">
+<h3>${esc(r.cycleName)}</h3>
+<p class="info">
+التاريخ: ${esc(r.date)}<br>
+النافق: ${esc(r.dead)} طائر<br>
+سبب النفوق: ${esc(r.deathReason||"غير محدد")}<br>
+العلف: ${esc(r.feed||"غير مسجل")} كجم<br>
+المياه: ${esc(r.water||"غير مسجلة")} لتر<br>
+متوسط الوزن: ${esc(r.weight||"غير مسجل")} جرام<br>
+الحرارة: ${esc(r.temperature||"غير مسجلة")}<br>
+الرطوبة: ${esc(r.humidity||"غير مسجلة")}%<br>
+الأدوية: ${esc(r.medicine||"لا يوجد")}<br>
+التحصينات: ${esc(r.vaccination||"لا يوجد")}<br>
+ملاحظات العامل: ${esc(r.notes||"لا توجد")}
+</p>
+</div>
+`).join("");
+}
+
+function saveVisit(){
+let cycleId=document.getElementById("visitCycle").value;
+let cycle=cycles.find(c=>String(c.id)===String(cycleId));
+let date=document.getElementById("visitDate").value;
+let problem=document.getElementById("problem").value.trim();
+let recommendation=document.getElementById("recommendation").value.trim();
+
+if(!cycle||!date){
+alert("اختر الدورة وتاريخ الزيارة");
+return;
+}
+
+if(!problem&&!recommendation){
+alert("اكتب الملاحظة الفنية أو التوصية");
+return;
+}
+
+visits.unshift({
+id:Date.now(),
+cycleId:cycle.id,
+cycleName:cycle.name,
+farm:cycle.farm,
+barn:cycle.barn,
+date:date,
+condition:document.getElementById("condition").value,
+problem:problem,
+recommendation:recommendation,
+followup:document.getElementById("followup").value
+});
+
+localStorage.setItem("zayat_visits",JSON.stringify(visits));
+
+document.getElementById("problem").value="";
+document.getElementById("recommendation").value="";
+
+renderVisits();
+document.getElementById("visitsCount").textContent=visits.length;
+
+alert("تم حفظ الزيارة الفنية تجريبيًا");
+}
+
+function renderVisits(){
+let box=document.getElementById("visitList");
+
+if(!visits.length){
+box.innerHTML='<p class="empty">لا توجد زيارات مسجلة.</p>';
+return;
+}
+
+box.innerHTML=visits.map(v=>`
+<div class="item">
+<h3>${esc(v.cycleName)}</h3>
+<span class="tag">${esc(v.condition)}</span>
+<p class="info">
+المزرعة: ${esc(v.farm)}<br>
+العنبر: ${esc(v.barn)}<br>
+التاريخ: ${esc(v.date)}<br>
+الملاحظة: ${esc(v.problem||"لا توجد")}<br>
+التوصية: ${esc(v.recommendation||"لا توجد")}<br>
+المتابعة: ${esc(v.followup)}
+</p>
+</div>
+`).join("");
+}
+
+document.getElementById("visitDate").value=
+new Date().toLocaleDateString("en-CA");
+
+loadData();
 </script>
 
 </body>
