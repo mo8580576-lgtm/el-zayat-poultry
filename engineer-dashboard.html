@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة مهندس المزرعة | الزيات للدواجن</title>
+<style>
+:root{
+  --navy:#0b1728;
+  --panel:#14243a;
+  --panel2:#1b3049;
+  --teal:#19c6b2;
+  --gold:#e8b957;
+  --white:#f4f7fb;
+  --muted:#9aabc0;
+  --red:#ff6b6b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--navy);
+  color:var(--white);
+}
+header{
+  padding:22px;
+  background:#101f33;
+  border-bottom:1px solid #29415b;
+}
+.brand{color:var(--teal);font-size:14px;font-weight:bold}
+h1{font-size:23px;margin:12px 0 5px}
+.subtitle{color:var(--muted);font-size:13px}
+.container{padding:18px;max-width:1100px;margin:auto}
+.welcome{
+  background:linear-gradient(120deg,#183b50,#14243a);
+  border:1px solid #28536a;
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.welcome h2{margin:0 0 9px;font-size:19px}
+.welcome p{color:#c4d5e4;font-size:13px;line-height:1.8;margin:0}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:22px;
+}
+.stat,.card{
+  background:var(--panel);
+  border:1px solid #263d57;
+  border-radius:15px;
+  padding:16px;
+}
+.stat span{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:25px;margin-top:9px;color:var(--teal)}
+.section-title{
+  font-size:18px;
+  margin:25px 0 13px;
+}
+.card{margin-bottom:12px}
+.card h3{font-size:16px;margin:0 0 9px}
+.info{font-size:13px;color:var(--muted);line-height:2}
+.tag{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#174c4b;
+  color:#68e5d4;
+  font-size:11px;
+  margin-bottom:10px;
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 15px;
+  background:var(--teal);
+  color:#062329;
+  font-weight:bold;
+  font-size:13px;
+  cursor:pointer;
+  margin-top:10px;
+}
+.secondary{background:#263e58;color:white}
+.notice{
+  border-right:3px solid var(--gold);
+  background:#1b2c40;
+  padding:13px;
+  border-radius:10px;
+  margin-bottom:10px;
+  font-size:13px;
+  line-height:1.8;
+}
+label{display:block;font-size:13px;margin:13px 0 6px;color:#c7d5e5}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid #38516d;
+  background:#0e1c2e;
+  color:white;
+  font-size:14px;
+}
+textarea{min-height:85px;resize:vertical}
+.form-card{display:none}
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:11px;
+}
+@media(min-width:650px){
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">EL ZAYAT POULTRY</div>
+  <h1>لوحة مهندس المزرعة</h1>
+  <div class="subtitle">المتابعة الفنية والإشراف على المزارع والعنابر</div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>أهلاً بك في لوحة المهندس</h2>
+    <p>تابع المزارع والعنابر المسندة إليك، راجع أداء الدورات، وسجل ملاحظاتك وتقارير الزيارات الفنية من مكان واحد.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <span>المزارع المسندة</span>
+      <strong>0</strong>
+    </div>
+    <div class="stat">
+      <span>العنابر المسندة</span>
+      <strong>0</strong>
+    </div>
+    <div class="stat">
+      <span>الدورات النشطة</span>
+      <strong>0</strong>
+    </div>
+    <div class="stat">
+      <span>التنبيهات</span>
+      <strong>0</strong>
+    </div>
+  </section>
+
+  <h2 class="section-title">المزارع المسندة إليّ</h2>
+
+  <div class="card">
+    <span class="tag">نموذج تجريبي</span>
+    <h3>لا توجد مزارع مضافة حتى الآن</h3>
+    <div class="info">ستظهر هنا المزارع التي يقوم مدير المكتب أو صاحب المزرعة بإسنادها إليك.</div>
+  </div>
+
+  <h2 class="section-title">مركز التنبيهات الفنية</h2>
+
+  <div class="notice">
+    <strong>تنبيهات المزارع</strong><br>
+    ستظهر هنا التنبيهات الخاصة بالمزارع والعنابر المسندة إليك فقط، وفق حالة كل دورة وعمرها.
+  </div>
+
+  <div class="notice">
+    <strong>متابعة المهام</strong><br>
+    ستظهر هنا المهام المطلوبة منك ومواعيد الزيارات والتقارير.
+  </div>
+
+  <h2 class="section-title">أدوات المهندس</h2>
+
+  <div class="card">
+    <h3>تقرير زيارة فنية</h3>
+    <div class="info">سجل نتائج الزيارة والملاحظات والتوصيات الخاصة بالمزرعة.</div>
+    <button onclick="showForm()">إنشاء تقرير زيارة</button>
+  </div>
+
+  <div class="card">
+    <h3>متابعة دورة تربية</h3>
+    <div class="info">مراجعة بيانات الدورة ومتابعة الأداء الفني للعنبر.</div>
+    <button class="secondary" onclick="alert('سيتم ربط متابعة الدورات ببيانات المزارع لاحقاً.')">متابعة دورة</button>
+  </div>
+
+  <div class="card">
+    <h3>مراجعة التسجيل اليومي</h3>
+    <div class="info">مراجعة بيانات النافق والعلف والمياه والأوزان ودرجات الحرارة والرطوبة.</div>
+    <button class="secondary" onclick="alert('سيتم ربط السجلات اليومية بقاعدة البيانات لاحقاً.')">مراجعة السجلات</button>
+  </div>
+
+  <section class="card form-card" id="visitForm">
+    <h3>تقرير زيارة فنية جديد</h3>
+
+    <label>اسم المزرعة</label>
+    <input id="farmName" placeholder="اكتب اسم المزرعة">
+
+    <label>اسم العنبر</label>
+    <input id="barnName" placeholder="اكتب اسم العنبر">
+
+    <label>تاريخ الزيارة</label>
+    <input id="visitDate" type="date">
+
+    <label>حالة العنبر</label>
+    <select id="barnStatus">
+      <option>جيدة</option>
+      <option>تحتاج متابعة</option>
+      <option>توجد مشكلة</option>
+    </select>
+
+    <label>الملاحظات الفنية</label>
+    <textarea id="notes" placeholder="اكتب ملاحظاتك أثناء الزيارة"></textarea>
+
+    <label>التوصيات</label>
+    <textarea id="recommendations" placeholder="اكتب التوصيات والإجراءات المطلوبة"></textarea>
+
+    <button onclick="saveReport()">حفظ التقرير على هذا الجهاز</button>
+    <button class="secondary" onclick="hideForm()">إغلاق</button>
+    <div id="result" class="info"></div>
+  </section>
+
+</main>
+
+<footer>
+  EL ZAYAT POULTRY — نظام إدارة ومتابعة صناعة الدواجن
+</footer>
+
+<script>
+function showForm(){
+  document.getElementById('visitForm').style.display='block';
+  document.getElementById('visitForm').scrollIntoView({behavior:'smooth'});
+}
+function hideForm(){
+  document.getElementById('visitForm').style.display='none';
+}
+function saveReport(){
+  const farm=document.getElementById('farmName').value.trim();
+  const barn=document.getElementById('barnName').value.trim();
+  const date=document.getElementById('visitDate').value;
+  const status=document.getElementById('barnStatus').value;
+  const notes=document.getElementById('notes').value.trim();
+  const recommendations=document.getElementById('recommendations').value.trim();
+
+  if(!farm || !barn || !date){
+    alert('من فضلك اكتب اسم المزرعة والعنبر وتاريخ الزيارة.');
+    return;
+  }
+
+  const report={farm,barn,date,status,notes,recommendations};
+  let reports=JSON.parse(localStorage.getItem('engineerReports')||'[]');
+  reports.push(report);
+  localStorage.setItem('engineerReports',JSON.stringify(reports));
+
+  document.getElementById('result').innerText='تم حفظ التقرير على هذا الجهاز بشكل تجريبي.';
+}
+</script>
+
+</body>
+</html>
