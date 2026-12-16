@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول | الزيات للدواجن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#17445a,#071525 65%);color:white;font-family:Tahoma,Arial;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{width:100%;max-width:470px;background:#10283b;border:1px solid #31536a;border-radius:22px;padding:30px;box-shadow:0 20px 60px #0007}
+.logo{text-align:center;color:#e5bd69;font-size:26px;font-weight:bold}
+.logo small{display:block;color:#a9c0cc;font-size:11px;letter-spacing:3px;margin-top:7px}
+h1{text-align:center;font-size:23px;margin:28px 0 8px}
+.desc{text-align:center;color:#a9c0cc;font-size:14px;line-height:1.8}
+label{display:block;margin:18px 0 8px;color:#d9e5eb}
+input,select{width:100%;padding:14px;border-radius:10px;background:#071525;color:white;border:1px solid #36566a;font-size:15px}
+button{width:100%;padding:15px;background:#d6ad59;color:#102033;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:24px;cursor:pointer}
+button:hover{opacity:.9}
+.note{margin-top:18px;color:#8faab9;text-align:center;font-size:12px;line-height:1.8}
+#message{margin-top:18px;text-align:center;color:#f0ce83;line-height:1.8}
+.back{text-align:center;margin-top:22px}
+a{color:#e5bd69;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="logo">🐓 الزيات للدواجن
+  <small>EL ZAYAT POULTRY</small>
+ </div>
+
+ <h1>مرحبًا بك في منصتنا</h1>
+ <p class="desc">سجل بياناتك للدخول إلى عالم الزيات.</p>
+
+ <form id="loginForm">
+  <label>نوع الحساب</label>
+  <select id="role" required>
+   <option value="">اختر نوع الحساب</option>
+   <option>مالك المنصة</option>
+   <option>صاحب المزرعة</option>
+   <option>مهندس المزرعة</option>
+   <option>عامل المزرعة</option>
+  </select>
+
+  <label>البريد الإلكتروني</label>
+  <input id="email" type="email" placeholder="example@email.com" required>
+
+  <label>كلمة المرور</label>
+  <input id="password" type="password" placeholder="أدخل كلمة المرور" required>
+
+  <button type="submit">تسجيل الدخول</button>
+ </form>
+
+ <div id="message"></div>
+
+ <div class="note">
+  نظام تسجيل الدخول الحقيقي وتأمين الحسابات وربط الصلاحيات سيتم تفعيله عند ربط قاعدة البيانات.
+ </div>
+
+ <div class="back"><a href="index.html">العودة إلى الصفحة الرئيسية</a></div>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("message").textContent=
+ "تم استلام بيانات النموذج تجريبيًا. تسجيل الدخول الحقيقي لم يتم تفعيله بعد.";
+});
+</script>
+</body>
+</html>
