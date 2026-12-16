@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الزيات للدواجن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#071525;color:#fff}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #244052}
+.logo{font-size:23px;font-weight:bold;color:#e5bd69}
+.logo span{display:block;font-size:11px;color:#9bb8c6;letter-spacing:2px}
+nav a{color:#d5e4e9;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{padding:75px 8%;background:radial-gradient(circle at 80% 30%,#16465a,#071525 60%);display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.hero h1{font-size:42px;line-height:1.5;margin:0}
+.hero h1 b{color:#e5bd69}
+.hero p{color:#b8cbd3;line-height:2;max-width:520px}
+.btn{display:inline-block;background:#d6ad59;color:#102033;padding:14px 25px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:15px}
+.chicken{font-size:105px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(5deg)}}
+section{padding:45px 7%}
+.section-title{font-size:25px;margin-bottom:25px}
+.section-title span{color:#e5bd69}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{padding:25px;border-radius:18px;background:#10283b;border:1px solid #24485a;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#d6ad59}
+.card .emoji{font-size:35px}
+.card h3{margin:15px 0 8px}
+.card p{color:#abc0ca;line-height:1.8;font-size:14px}
+.notice{background:linear-gradient(120deg,#17475a,#10283b);border:1px solid #d6ad59}
+.notice button{background:#d6ad59;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
+#message{color:#f4d58e;margin-top:12px}
+footer{text-align:center;padding:25px;color:#9bb8c6;border-top:1px solid #244052}
+@media(max-width:650px){nav{display:none}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🐓 الزيات للدواجن <span>EL ZAYAT POULTRY</span></div>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#services">الخدمات</a>
+  <a href="#academy">الأكاديمية</a>
+  <a href="#contact">تواصل معنا</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div>
+  <h1>مستقبل صناعة الدواجن<br><b>يبدأ من هنا</b></h1>
+  <p>منصة واحدة تجمع المعرفة والإدارة والتكنولوجيا، لتطوير صناعة الدواجن ومساعدة المربين على اتخاذ قرارات أفضل.</p>
+  <a class="btn" href="#services">اكتشف المنصة</a>
+ </div>
+ <div class="chicken">🐓</div>
+</div>
+
+<section id="services">
+ <h2 class="section-title">عالم <span>الزيات</span></h2>
+ <div class="grid">
+  <div class="card"><div class="emoji">🏡</div><h3>إدارة المزارع</h3><p>إدارة المزارع والعنابر والدورات ومتابعة البيانات اليومية.</p></div>
+  <div class="card"><div class="emoji">📊</div><h3>التحليلات والتقارير</h3><p>متابعة الأداء والتكاليف والإنتاج ومقارنة نتائج الدورات.</p></div>
+  <div class="card"><div class="emoji">🧠</div><h3>المساعد الذكي</h3><p>مساعد لتحليل بيانات المزرعة واكتشاف التغيرات غير المعتادة.</p></div>
+  <div class="card"><div class="emoji">🛒</div><h3>السوق والخدمات</h3><p>مساحة تجمع المربين والموردين ومقدمي الخدمات.</p></div>
+ </div>
+</section>
+
+<section class="notice">
+ <h2>🔔 مركز الإشعارات</h2>
+ <p>كل تنبيهات ومواعيد ومهام مزرعتك في مكان واحد.</p>
+ <button onclick="document.getElementById('message').textContent='سيظهر هنا مركز الإشعارات عند تفعيل نظام الحسابات والبيانات.'">عرض الإشعارات</button>
+ <div id="message"></div>
+</section>
+
+<section id="academy">
+ <h2 class="section-title">🎓 أكاديمية <span>الزيات</span></h2>
+ <div class="grid">
+  <div class="card"><div class="emoji">📚</div><h3>المكتبة العلمية</h3><p>مصادر ومراجع علمية لصناعة الدواجن.</p></div>
+  <div class="card"><div class="emoji">🎥</div><h3>الكورسات والدورات</h3><p>تعلم وتدريب في مجالات تربية وإنتاج الدواجن.</p></div>
+  <div class="card"><div class="emoji">🏆</div><h3>الاختبارات والشهادات</h3><p>اختبر معلوماتك وتابع تقدمك التعليمي.</p></div>
+ </div>
+</section>
+
+<footer id="contact">
+ <h3>الزيات للدواجن | EL ZAYAT POULTRY</h3>
+ <p>معًا نحو صناعة دواجن أكثر تطورًا.</p>
+</footer>
+</body>
+</html>
