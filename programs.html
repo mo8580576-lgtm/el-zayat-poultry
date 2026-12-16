@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البرامج المركزية | الزيات للدواجن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081522;color:#edf5f5;font-family:Tahoma,Arial,sans-serif}
+header{padding:25px 18px;background:#102638;border-bottom:2px solid #18b6a4}
+header h1{margin:0;color:#29d5c0;font-size:25px}
+header p{color:#b5c9d2;font-size:13px}
+main{max-width:950px;margin:auto;padding:18px}
+.card{background:#102638;border:1px solid #244454;border-radius:15px;padding:18px;margin:15px 0}
+h2{font-size:19px;color:#f0c66b;margin-top:0}
+label{display:block;margin:13px 0 6px;color:#c6d8df;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #365568;background:#091b29;color:white;font-size:15px}
+textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:9px;padding:12px 17px;background:#16aa9b;color:white;font-weight:bold;font-size:14px;margin-top:14px;cursor:pointer}
+button.secondary{background:#344d5c}
+button.danger{background:#a94343}
+.note{color:#9eb6c2;font-size:12px;line-height:1.8}
+.program{border:1px solid #345467;border-radius:12px;padding:15px;margin:12px 0;background:#0b1d2b}
+.program h3{color:#2dd4bf;margin:0 0 8px}
+.program p{color:#c3d4dc;font-size:13px;line-height:1.8}
+.tag{display:inline-block;background:#193d4b;color:#f0c66b;padding:5px 9px;border-radius:20px;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>EL ZAYAT POULTRY</h1>
+<p>مكتبة البرامج المركزية وإدارة برامج التربية</p>
+</header>
+
+<main>
+<div class="card">
+<h2>مكتبة البرامج</h2>
+<p>من هنا يتم إنشاء برنامج التربية مرة واحدة على مستوى المنصة، ثم ربطه بالدورات المختلفة.</p>
+<p class="note">كل دورة ستعرض التعليمات المناسبة لعمر طيورها بصورة مستقلة.</p>
+</div>
+
+<div class="card">
+<h2>إنشاء برنامج مركزي جديد</h2>
+
+<label>اسم البرنامج</label>
+<input id="programName" placeholder="مثال: برنامج تسمين الدواجن">
+
+<label>نوع الإنتاج</label>
+<select id="production">
+<option>تسمين</option>
+<option>بياض</option>
+<option>أمهات</option>
+<option>أخرى</option>
+</select>
+
+<label>السلالة أو الفئة المستهدفة</label>
+<input id="breed" placeholder="مثال: سلالات التسمين أو جميع السلالات">
+
+<label>وصف البرنامج</label>
+<textarea id="description" placeholder="اكتب وصفًا مختصرًا للبرنامج"></textarea>
+
+<button onclick="addProgram()">إنشاء البرنامج</button>
+</div>
+
+<div class="card">
+<h2>إضافة تعليمات حسب عمر الطيور</h2>
+
+<label>اختر البرنامج</label>
+<select id="programSelect">
+<option value="">اختر البرنامج أولًا</option>
+</select>
+
+<label>عمر الطيور (باليوم)</label>
+<input type="number" id="day" min="0" placeholder="مثال: 5">
+
+<label>نوع التعليمات</label>
+<select id="taskType">
+<option>التغذية</option>
+<option>التحصينات</option>
+<option>الأوزان</option>
+<option>الرعاية والمهام</option>
+<option>الحرارة والتهوية</option>
+<option>المياه</option>
+<option>تنبيه وملاحظة</option>
+</select>
+
+<label>عنوان التعليمات</label>
+<input id="taskTitle" placeholder="مثال: متابعة وزن الطيور">
+
+<label>تفاصيل التعليمات</label>
+<textarea id="taskDetails" placeholder="اكتب التعليمات المطلوبة لهذا العمر"></textarea>
+
+<button onclick="addTask()">إضافة التعليمات للبرنامج</button>
+<p class="note">يمكن إضافة أكثر من تعليمات للعمر نفسه، ولكل يوم تعليماته الخاصة.</p>
+</div>
+
+<div class="card">
+<h2>البرامج المسجلة</h2>
+<div id="programList">لا توجد برامج حتى الآن.</div>
+</div>
+</main>
+
+<script>
+let programs=JSON.parse(localStorage.getItem("zayat_programs")||"[]");
+
+function save(){
+localStorage.setItem("zayat_programs",JSON.stringify(programs));
+render();
+}
+
+function addProgram(){
+let name=document.getElementById("programName").value.trim();
+if(!name){alert("اكتب اسم البرنامج أولًا");return;}
+
+programs.push({
+id:Date.now(),
+name:name,
+production:document.getElementById("production").value,
+breed:document.getElementById("breed").value,
+description:document.getElementById("description").value,
+tasks:[]
+});
+
+document.getElementById("programName").value="";
+document.getElementById("breed").value="";
+document.getElementById("description").value="";
+save();
+alert("تمت إضافة البرنامج في النموذج التجريبي");
+}
+
+function addTask(){
+let id=document.getElementById("programSelect").value;
+let program=programs.find(p=>p.id==id);
+let day=document.getElementById("day").value;
+let title=document.getElementById("taskTitle").value.trim();
+let details=document.getElementById("taskDetails").value.trim();
+
+if(!program||day===""||!title||!details){
+alert("أكمل البيانات المطلوبة");
+return;
+}
+
+program.tasks.push({
+day:Number(day),
+type:document.getElementById("taskType").value,
+title:title,
+details:details
+});
+
+document.getElementById("taskTitle").value="";
+document.getElementById("taskDetails").value="";
+save();
+alert("تمت إضافة التعليمات للبرنامج");
+}
+
+function deleteProgram(id){
+if(!confirm("هل تريد حذف هذا البرنامج؟"))return;
+programs=programs.filter(p=>p.id!==id);
+save();
+}
+
+function render(){
+let select=document.getElementById("programSelect");
+select.innerHTML='<option value="">اختر البرنامج</option>';
+
+programs.forEach(p=>{
+select.innerHTML+=`<option value="${p.id}">${p.name}</option>`;
+});
+
+let list=document.getElementById("programList");
+if(!programs.length){
+list.textContent="لا توجد برامج حتى الآن.";
+return;
+}
+
+list.innerHTML=programs.map(p=>`
+<div class="program">
+<h3>${p.name}</h3>
+<span class="tag">${p.production}</span>
+<p>الفئة: ${p.breed||"غير محددة"}</p>
+<p>${p.description||""}</p>
+<p>عدد التعليمات: ${p.tasks.length}</p>
+${p.tasks.sort((a,b)=>a.day-b.day).map(t=>`
+<div style="border-top:1px solid #345467;padding:9px 0">
+<strong>اليوم ${t.day} - ${t.type}</strong>
+<p>${t.title}</p>
+<p>${t.details}</p>
+</div>`).join("")}
+<button class="danger" onclick="deleteProgram(${p.id})">حذف البرنامج</button>
+</div>
+`).join("");
+}
+
+render();
+</script>
+</body>
+</html>
