@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة الدورات | الزيات للدواجن</title>
+<style>
+:root{
+  --navy:#0b1728;--panel:#14243a;--panel2:#1b3049;
+  --teal:#19c6b2;--gold:#e8b957;--white:#f4f7fb;
+  --muted:#9aabc0;--red:#ff7777;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--navy);color:var(--white);
+  font-family:Tahoma,Arial,sans-serif
+}
+header{padding:22px;background:#101f33;border-bottom:1px solid #29415b}
+.brand{color:var(--teal);font-size:14px;font-weight:bold}
+h1{font-size:23px;margin:12px 0 5px}
+.subtitle{color:var(--muted);font-size:13px}
+.container{max-width:1100px;margin:auto;padding:18px}
+.welcome{
+  background:linear-gradient(120deg,#183b50,#14243a);
+  border:1px solid #28536a;border-radius:17px;padding:20px;margin-bottom:20px
+}
+.welcome h2{margin:0 0 9px;font-size:19px}
+.welcome p{font-size:13px;color:#c4d5e4;line-height:1.9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.stat,.card{
+  background:var(--panel);border:1px solid #263d57;
+  border-radius:15px;padding:16px;margin-bottom:13px
+}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:25px;color:var(--teal);margin-top:8px}
+.section-title{font-size:18px;margin:25px 0 13px}
+label{display:block;font-size:13px;color:#c7d5e5;margin:13px 0 6px}
+input,select,textarea{
+  width:100%;padding:12px;border-radius:9px;
+  border:1px solid #38516d;background:#0e1c2e;color:white;font-size:14px
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  border:0;border-radius:10px;padding:12px 15px;
+  background:var(--teal);color:#062329;font-size:13px;
+  font-weight:bold;cursor:pointer;margin-top:10px
+}
+.secondary{background:#263e58;color:white}
+.danger{background:#61323a;color:white}
+.form-card{display:none}
+.tag{
+  display:inline-block;background:#174c4b;color:#68e5d4;
+  border-radius:20px;padding:5px 10px;font-size:11px;margin-bottom:10px
+}
+.info{font-size:13px;color:var(--muted);line-height:1.9}
+.cycle{
+  background:var(--panel2);border:1px solid #304b67;
+  border-radius:13px;padding:15px;margin-bottom:12px
+}
+.cycle h3{margin:0 0 9px;font-size:16px}
+.cycle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.metric{background:#102138;padding:10px;border-radius:9px}
+.metric span{display:block;color:var(--muted);font-size:11px}
+.metric strong{display:block;margin-top:5px;font-size:14px;color:var(--teal)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">EL ZAYAT POULTRY</div>
+  <h1>إدارة الدورات الإنتاجية</h1>
+  <div class="subtitle">متابعة دورة التربية من الاستقبال حتى البيع</div>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <h2>إدارة ومتابعة الإنتاج</h2>
+  <p>أنشئ دورة جديدة، وسجل بيانات الاستقبال، وتابع أداء كل دورة بصورة مستقلة. كل دورة لها بياناتها وسجلها الخاص.</p>
+</section>
+
+<section class="stats">
+  <div class="stat"><span>إجمالي الدورات</span><strong id="total">0</strong></div>
+  <div class="stat"><span>دورات نشطة</span><strong id="active">0</strong></div>
+  <div class="stat"><span>دورات مكتملة</span><strong id="completed">0</strong></div>
+  <div class="stat"><span>إجمالي الطيور المستقبلة</span><strong id="birds">0</strong></div>
+</section>
+
+<h2 class="section-title">إنشاء دورة جديدة</h2>
+
+<div class="card">
+  <span class="tag">إضافة دورة إنتاجية</span>
+  <div class="info">سجل بيانات الدورة الأساسية لبدء المتابعة.</div>
+  <button onclick="showForm()">إضافة دورة جديدة</button>
+</div>
+
+<section class="card form-card" id="cycleForm">
+  <h3>بيانات الدورة الجديدة</h3>
+
+  <label>اسم الدورة أو رقمها</label>
+  <input id="cycleName" placeholder="مثال: دورة شتاء 2026">
+
+  <label>اسم المزرعة</label>
+  <input id="farm" placeholder="اسم المزرعة">
+
+  <label>اسم العنبر</label>
+  <input id="barn" placeholder="اسم العنبر">
+
+  <label>نوع الإنتاج</label>
+  <select id="production">
+    <option value="تسمين">دجاج تسمين</option>
+    <option value="بياض">دجاج بياض</option>
+    <option value="أمهات">أمهات</option>
+  </select>
+
+  <label>تاريخ استقبال الكتاكيت</label>
+  <input type="date" id="startDate">
+
+  <label>عدد الكتاكيت المستقبلة</label>
+  <input type="number" id="initialBirds" min="1" placeholder="عدد الطيور">
+
+  <label>العمر عند الاستقبال (بالأيام)</label>
+  <input type="number" id="initialAge" min="0" value="1">
+
+  <label>اسم المورد أو مصدر الكتاكيت</label>
+  <input id="supplier" placeholder="اسم الشركة أو المورد">
+
+  <label>ملاحظات الاستقبال</label>
+  <textarea id="notes" placeholder="ملاحظات عن حالة الكتاكيت والاستقبال"></textarea>
+
+  <button onclick="saveCycle()">حفظ الدورة</button>
+  <button class="secondary" onclick="hideForm()">إغلاق</button>
+</section>
+
+<h2 class="section-title">الدورات المسجلة</h2>
+<div id="cycleList" class="info">لا توجد دورات مسجلة حتى الآن.</div>
+
+</main>
+
+<footer>EL ZAYAT POULTRY — إدارة ومتابعة صناعة الدواجن</footer>
+
+<script>
+function getCycles(){
+  return JSON.parse(localStorage.getItem('zayatCycles')||'[]');
+}
+function showForm(){
+  document.getElementById('cycleForm').style.display='block';
+  document.getElementById('cycleForm').scrollIntoView({behavior:'smooth'});
+}
+function hideForm(){
+  document.getElementById('cycleForm').style.display='none';
+}
+function saveCycle(){
+  const cycle={
+    id:Date.now(),
+    name:document.getElementById('cycleName').value.trim(),
+    farm:document.getElementById('farm').value.trim(),
+    barn:document.getElementById('barn').value.trim(),
+    production:document.getElementById('production').value,
+    startDate:document.getElementById('startDate').value,
+    initialBirds:Number(document.getElementById('initialBirds').value),
+    initialAge:Number(document.getElementById('initialAge').value),
+    supplier:document.getElementById('supplier').value.trim(),
+    notes:document.getElementById('notes').value.trim(),
+    status:'نشطة'
+  };
+
+  if(!cycle.name||!cycle.farm||!cycle.barn||!cycle.startDate||cycle.initialBirds<1){
+    alert('من فضلك أكمل اسم الدورة والمزرعة والعنبر والتاريخ وعدد الكتاكيت.');
+    return;
+  }
+
+  const cycles=getCycles();
+  cycles.push(cycle);
+  localStorage.setItem('zayatCycles',JSON.stringify(cycles));
+
+  document.getElementById('cycleName').value='';
+  document.getElementById('farm').value='';
+  document.getElementById('barn').value='';
+  document.getElementById('startDate').value='';
+  document.getElementById('initialBirds').value='';
+  document.getElementById('supplier').value='';
+  document.getElementById('notes').value='';
+
+  hideForm();
+  renderCycles();
+  alert('تم تسجيل الدورة على هذا الجهاز بشكل تجريبي.');
+}
+function completeCycle(id){
+  const cycles=getCycles();
+  const cycle=cycles.find(c=>c.id===id);
+  if(!cycle)return;
+  if(confirm('هل تريد تغيير حالة الدورة إلى مكتملة؟')){
+    cycle.status='مكتملة';
+    localStorage.setItem('zayatCycles',JSON.stringify(cycles));
+    renderCycles();
+  }
+}
+function deleteCycle(id){
+  if(!confirm('هل تريد حذف هذه الدورة من هذا الجهاز؟'))return;
+  const cycles=getCycles().filter(c=>c.id!==id);
+  localStorage.setItem('zayatCycles',JSON.stringify(cycles));
+  renderCycles();
+}
+function renderCycles(){
+  const cycles=getCycles();
+  document.getElementById('total').textContent=cycles.length;
+  document.getElementById('active').textContent=cycles.filter(c=>c.status==='نشطة').length;
+  document.getElementById('completed').textContent=cycles.filter(c=>c.status==='مكتملة').length;
+  document.getElementById('birds').textContent=cycles.reduce((sum,c)=>sum+c.initialBirds,0).toLocaleString('en-US');
+
+  const list=document.getElementById('cycleList');
+  if(!cycles.length){
+    list.textContent='لا توجد دورات مسجلة حتى الآن.';
+    return;
+  }
+  list.innerHTML='';
+  cycles.slice().reverse().forEach(c=>{
+    const item=document.createElement('div');
+    item.className='cycle';
+
+    const title=document.createElement('h3');
+    title.textContent=c.name;
+    item.appendChild(title);
+
+    const info=document.createElement('div');
+    info.className='info';
+    info.textContent='المزرعة: '+c.farm+' | العنبر: '+c.barn+
+      ' | نوع الإنتاج: '+c.production+
+      ' | تاريخ الاستقبال: '+c.startDate+
+      ' | المورد: '+(c.supplier||'غير محدد')+
+      ' | الحالة: '+c.status;
+    item.appendChild(info);
+
+    const grid=document.createElement('div');
+    grid.className='cycle-grid';
+    [
+      ['الطيور المستقبلة',c.initialBirds.toLocaleString('en-US')],
+      ['العمر عند الاستقبال',c.initialAge+' يوم']
+    ].forEach(pair=>{
+      const metric=document.createElement('div');
+      metric.className='metric';
+      const label=document.createElement('span');
+      label.textContent=pair[0];
+      const value=document.createElement('strong');
+      value.textContent=pair[1];
+      metric.appendChild(label);
+      metric.appendChild(value);
+      grid.appendChild(metric);
+    });
+    item.appendChild(grid);
+
+    if(c.notes){
+      const note=document.createElement('p');
+      note.className='info';
+      note.textContent='ملاحظات: '+c.notes;
+      item.appendChild(note);
+    }
+
+    if(c.status==='نشطة'){
+      const done=document.createElement('button');
+      done.textContent='إنهاء الدورة';
+      done.onclick=()=>completeCycle(c.id);
+      item.appendChild(done);
+    }
+
+    const del=document.createElement('button');
+    del.className='danger';
+    del.textContent='حذف الدورة';
+    del.onclick=()=>deleteCycle(c.id);
+    item.appendChild(del);
+
+    list.appendChild(item);
+  });
+}
+renderCycles();
+</script>
+
+</body>
+</html>
