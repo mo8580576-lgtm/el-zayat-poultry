@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مركز الإشعارات | الزيات للدواجن</title>
+<style>
+:root{
+--navy:#0b1728;--panel:#14243a;--panel2:#1b3049;
+--teal:#19c6b2;--gold:#e8b957;--white:#f4f7fb;
+--muted:#9aabc0;--red:#ff6666;--orange:#ffad55;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--white);font-family:Tahoma,Arial,sans-serif}
+header{padding:22px;background:#101f33;border-bottom:1px solid #29415b}
+.brand{color:var(--teal);font-size:14px;font-weight:bold}
+h1{font-size:23px;margin:12px 0 5px}
+.subtitle{color:var(--muted);font-size:13px}
+.container{max-width:1100px;margin:auto;padding:18px}
+.welcome{background:linear-gradient(120deg,#183b50,#14243a);border:1px solid #28536a;border-radius:17px;padding:20px;margin-bottom:20px}
+.welcome h2{font-size:19px;margin:0 0 9px}
+.welcome p{font-size:13px;color:#c4d5e4;line-height:1.9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
+.stat,.card{background:var(--panel);border:1px solid #263d57;border-radius:15px;padding:16px;margin-bottom:13px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:25px;color:var(--teal);margin-top:8px}
+.section-title{font-size:18px;margin:25px 0 13px}
+label{display:block;font-size:13px;color:#c7d5e5;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #38516d;background:#0e1c2e;color:white;font-size:14px}
+textarea{min-height:80px;resize:vertical}
+button{border:0;border-radius:10px;padding:11px 14px;background:var(--teal);color:#062329;font-weight:bold;font-size:13px;cursor:pointer;margin:5px 3px 0 0}
+.secondary{background:#263e58;color:white}
+.danger{background:#61323a;color:white}
+.form-card{display:none}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alert{background:var(--panel2);border:1px solid #304b67;border-right:4px solid var(--gold);border-radius:13px;padding:15px;margin-bottom:12px}
+.alert.high{border-right-color:var(--red)}
+.alert.medium{border-right-color:var(--orange)}
+.alert.low{border-right-color:var(--teal)}
+.alert h3{font-size:16px;margin:7px 0}
+.alert p{font-size:13px;line-height:1.8;color:#c2d0df;margin:7px 0}
+.meta{font-size:12px;color:var(--muted);line-height:2}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#263e58;font-size:11px;margin-left:4px}
+.pill.high{background:#582c36;color:#ffaaaa}
+.pill.medium{background:#59432b;color:#ffd092}
+.pill.low{background:#174c4b;color:#68e5d4}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.filters{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="brand">EL ZAYAT POULTRY</div>
+<h1>مركز الإشعارات الذكي</h1>
+<div class="subtitle">متابعة التنبيهات حسب المزرعة والعنبر والدورة</div>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+<h2>مركز متابعة المزارع</h2>
+<p>كل مزرعة لها ظروفها ودوراتها الخاصة. هنا يتم تنظيم التنبيهات وربط كل ملاحظة بالمزرعة والعنبر والدورة المعنية، وتحديد المسؤول عن متابعتها.</p>
+</section>
+
+<section class="stats">
+<div class="stat"><span>إجمالي التنبيهات</span><strong id="total">0</strong></div>
+<div class="stat"><span>تنبيهات عالية الخطورة</span><strong id="high">0</strong></div>
+<div class="stat"><span>قيد المتابعة</span><strong id="pending">0</strong></div>
+<div class="stat"><span>تم حلها</span><strong id="resolved">0</strong></div>
+</section>
+
+<h2 class="section-title">إضافة تنبيه جديد</h2>
+<div class="card">
+<p class="meta">سجل تنبيهًا واربطه بالمزرعة والعنبر والدورة المحددة.</p>
+<button onclick="showForm()">+ إنشاء تنبيه</button>
+</div>
+
+<section class="card form-card" id="alertForm">
+<h3>بيانات التنبيه</h3>
+
+<label>عنوان التنبيه</label>
+<input id="title" placeholder="مثال: ارتفاع درجة حرارة العنبر">
+
+<label>اسم المزرعة</label>
+<input id="farm" placeholder="اسم المزرعة">
+
+<label>اسم العنبر</label>
+<input id="barn" placeholder="اسم العنبر">
+
+<label>اسم الدورة</label>
+<input id="cycle" placeholder="اسم الدورة أو رقمها">
+
+<label>نوع التنبيه</label>
+<select id="type">
+<option>نفوق الطيور</option>
+<option>درجة الحرارة</option>
+<option>الرطوبة</option>
+<option>العلف</option>
+<option>المياه</option>
+<option>الأوزان والنمو</option>
+<option>التحصينات والأدوية</option>
+<option>المعدات والتهوية</option>
+<option>ملاحظة فنية</option>
+<option>أخرى</option>
+</select>
+
+<label>درجة الخطورة</label>
+<select id="severity">
+<option value="high">عالية</option>
+<option value="medium">متوسطة</option>
+<option value="low">منخفضة</option>
+</select>
+
+<label>المسؤول عن المتابعة</label>
+<input id="responsible" placeholder="اسم المهندس أو العامل أو المدير">
+
+<label>تفاصيل التنبيه</label>
+<textarea id="details" placeholder="اشرح المشكلة أو الملاحظة"></textarea>
+
+<button onclick="saveAlert()">حفظ التنبيه</button>
+<button class="secondary" onclick="hideForm()">إغلاق</button>
+</section>
+
+<h2 class="section-title">تصفية التنبيهات</h2>
+<div class="card">
+<div class="filters">
+<div>
+<label>حسب المزرعة</label>
+<input id="filterFarm" placeholder="اسم المزرعة" oninput="renderAlerts()">
+</div>
+<div>
+<label>حسب الخطورة</label>
+<select id="filterSeverity" onchange="renderAlerts()">
+<option value="">كل المستويات</option>
+<option value="high">عالية</option>
+<option value="medium">متوسطة</option>
+<option value="low">منخفضة</option>
+</select>
+</div>
+<div>
+<label>حسب الحالة</label>
+<select id="filterStatus" onchange="renderAlerts()">
+<option value="">كل الحالات</option>
+<option value="جديد">جديد</option>
+<option value="قيد المتابعة">قيد المتابعة</option>
+<option value="تم الحل">تم الحل</option>
+</select>
+</div>
+</div>
+</div>
+
+<h2 class="section-title">سجل التنبيهات</h2>
+<div id="alertList"></div>
+
+</main>
+
+<footer>EL ZAYAT POULTRY — نظام إدارة ومتابعة صناعة الدواجن</footer>
+
+<script>
+function getAlerts(){
+return JSON.parse(localStorage.getItem('zayatAlerts')||'[]');
+}
+
+function showForm(){
+document.getElementById('alertForm').style.display='block';
+document.getElementById('alertForm').scrollIntoView({behavior:'smooth'});
+}
+
+function hideForm(){
+document.getElementById('alertForm').style.display='none';
+}
+
+function saveAlert(){
+const alertData={
+id:Date.now(),
+title:document.getElementById('title').value.trim(),
+farm:document.getElementById('farm').value.trim(),
+barn:document.getElementById('barn').value.trim(),
+cycle:document.getElementById('cycle').value.trim(),
+type:document.getElementById('type').value,
+severity:document.getElementById('severity').value,
+responsible:document.getElementById('responsible').value.trim(),
+details:document.getElementById('details').value.trim(),
+status:'جديد',
+createdAt:new Date().toLocaleString('ar-EG')
+};
+
+if(!alertData.title||!alertData.farm||!alertData.barn||!alertData.cycle||!alertData.details){
+alert('من فضلك أكمل عنوان التنبيه والمزرعة والعنبر والدورة والتفاصيل.');
+return;
+}
+
+const alerts=getAlerts();
+alerts.push(alertData);
+localStorage.setItem('zayatAlerts',JSON.stringify(alerts));
+
+['title','farm','barn','cycle','responsible','details'].forEach(id=>{
+document.getElementById(id).value='';
+});
+
+hideForm();
+renderAlerts();
+alert('تم حفظ التنبيه بشكل تجريبي على هذا الجهاز.');
+}
+
+function changeStatus(id,status){
+const alerts=getAlerts();
+const item=alerts.find(a=>a.id===id);
+if(!item)return;
+item.status=status;
+localStorage.setItem('zayatAlerts',JSON.stringify(alerts));
+renderAlerts();
+}
+
+function deleteAlert(id){
+if(!confirm('هل تريد حذف هذا التنبيه؟'))return;
+const alerts=getAlerts().filter(a=>a.id!==id);
+localStorage.setItem('zayatAlerts',JSON.stringify(alerts));
+renderAlerts();
+}
+
+function renderAlerts(){
+const alerts=getAlerts();
+document.getElementById('total').textContent=alerts.length;
+document.getElementById('high').textContent=alerts.filter(a=>a.severity==='high'&&a.status!=='تم الحل').length;
+document.getElementById('pending').textContent=alerts.filter(a=>a.status==='قيد المتابعة').length;
+document.getElementById('resolved').textContent=alerts.filter(a=>a.status==='تم الحل').length;
+
+const farmFilter=document.getElementById('filterFarm').value.trim().toLowerCase();
+const severityFilter=document.getElementById('filterSeverity').value;
+const statusFilter=document.getElementById('filterStatus').value;
+
+const filtered=alerts.filter(a=>
+a.farm.toLowerCase().includes(farmFilter)&&
+(!severityFilter||a.severity===severityFilter)&&
+(!statusFilter||a.status===statusFilter)
+);
+
+const list=document.getElementById('alertList');
+list.innerHTML='';
+
+if(!filtered.length){
+const empty=document.createElement('div');
+empty.className='card empty';
+empty.textContent='لا توجد تنبيهات تطابق اختيارات البحث.';
+list.appendChild(empty);
+return;
+}
+
+const labels={high:'عالية الخطورة',medium:'متوسطة الخطورة',low:'منخفضة الخطورة'};
+
+filtered.slice().reverse().forEach(a=>{
+const card=document.createElement('div');
+card.className='alert '+a.severity;
+
+const badge=document.createElement('span');
+badge.className='pill '+a.severity;
+badge.textContent=labels[a.severity];
+
+const title=document.createElement('h3');
+title.textContent=a.title;
+
+const details=document.createElement('p');
+details.textContent=a.details;
+
+const meta=document.createElement('div');
+meta.className='meta';
+meta.textContent='المزرعة: '+a.farm+
+' | العنبر: '+a.barn+
+' | الدورة: '+a.cycle+
+' | النوع: '+a.type+
+' | المسؤول: '+(a.responsible||'غير محدد')+
+' | التاريخ: '+a.createdAt;
+
+const status=document.createElement('span');
+status.className='pill';
+status.textContent='الحالة: '+a.status;
+
+card.append(badge,title,details,meta,status);
+
+if(a.status!=='تم الحل'){
+const follow=document.createElement('button');
+follow.className='secondary';
+follow.textContent=a.status==='جديد'?'بدء المتابعة':'إعادة المتابعة';
+follow.onclick=()=>changeStatus(a.id,'قيد المتابعة');
+
+const resolve=document.createElement('button');
+resolve.textContent='تم الحل';
+resolve.onclick=()=>changeStatus(a.id,'تم الحل');
+
+card.append(follow,resolve);
+}
+
+const del=document.createElement('button');
+del.className='danger';
+del.textContent='حذف';
+del.onclick=()=>deleteAlert(a.id);
+card.appendChild(del);
+
+list.appendChild(card);
+});
+}
+
+renderAlerts();
+</script>
+
+</body>
+</html>
