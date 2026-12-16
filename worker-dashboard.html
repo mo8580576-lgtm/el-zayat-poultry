@@ -6,310 +6,225 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لوحة العامل | الزيات للدواجن</title>
 <style>
-:root{
-  --navy:#0b1728;
-  --panel:#14243a;
-  --panel2:#1b3049;
-  --teal:#19c6b2;
-  --gold:#e8b957;
-  --white:#f4f7fb;
-  --muted:#9aabc0;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--navy);
-  color:var(--white);
-  font-family:Tahoma,Arial,sans-serif;
-}
-header{
-  background:#101f33;
-  padding:22px;
-  border-bottom:1px solid #29415b;
-}
-.brand{color:var(--teal);font-size:14px;font-weight:bold}
-h1{font-size:23px;margin:12px 0 5px}
-.subtitle{font-size:13px;color:var(--muted)}
-.container{max-width:1000px;margin:auto;padding:18px}
-.welcome{
-  background:linear-gradient(120deg,#183b50,#14243a);
-  border:1px solid #28536a;
-  border-radius:17px;
-  padding:20px;
-  margin-bottom:18px;
-}
-.welcome h2{margin:0 0 10px;font-size:19px}
-.welcome p{color:#c4d5e4;font-size:13px;line-height:1.9;margin:0}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  margin-bottom:22px;
-}
-.stat,.card{
-  background:var(--panel);
-  border:1px solid #263d57;
-  border-radius:15px;
-  padding:16px;
-}
-.stat span{font-size:12px;color:var(--muted)}
-.stat strong{display:block;font-size:23px;color:var(--teal);margin-top:8px}
-.section-title{font-size:18px;margin:25px 0 13px}
-.card{margin-bottom:13px}
-.card h3{font-size:16px;margin:0 0 9px}
-.info{font-size:13px;color:var(--muted);line-height:1.9}
-.tag{
-  display:inline-block;
-  background:#174c4b;
-  color:#68e5d4;
-  border-radius:20px;
-  padding:5px 10px;
-  font-size:11px;
-  margin-bottom:10px;
-}
-label{display:block;font-size:13px;margin:13px 0 6px;color:#c7d5e5}
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  border-radius:9px;
-  border:1px solid #38516d;
-  background:#0e1c2e;
-  color:white;
-  font-size:14px;
-}
-textarea{min-height:75px;resize:vertical}
-button{
-  border:0;
-  border-radius:10px;
-  padding:12px 15px;
-  background:var(--teal);
-  color:#062329;
-  font-size:13px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:12px;
-}
-.secondary{background:#263e58;color:white}
-.form-card{display:none}
-.task{
-  border-right:3px solid var(--gold);
-  background:#1b2c40;
-  padding:13px;
-  border-radius:10px;
-  margin-bottom:10px;
-  font-size:13px;
-  line-height:1.9;
-}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:11px}
-@media(min-width:650px){
-  .stats{grid-template-columns:repeat(4,1fr)}
-}
+body{margin:0;background:#081522;color:#edf5f5;font-family:Tahoma,Arial}
+header{padding:24px 18px;background:#102638;border-bottom:2px solid #18b6a4}
+header h1{margin:0;color:#29d5c0;font-size:24px}
+header p{color:#b5c9d2;font-size:13px}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:#102638;border:1px solid #244454;border-radius:15px;padding:18px;margin:15px 0}
+h2{font-size:19px;color:#f0c66b;margin-top:0}
+label{display:block;margin:13px 0 6px;color:#c6d8df;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #365568;background:#091b29;color:white;font-size:15px}
+textarea{min-height:70px}
+button{border:0;border-radius:9px;padding:12px 17px;background:#16aa9b;color:white;font-weight:bold;margin-top:15px;cursor:pointer}
+.record{background:#0b1d2b;border:1px solid #345467;border-radius:12px;padding:15px;margin:12px 0}
+.record h3{color:#29d5c0}
+.info{color:#c3d4dc;font-size:13px;line-height:1.9}
+.empty{color:#9eb6c2;font-size:13px;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">EL ZAYAT POULTRY</div>
-  <h1>لوحة العامل</h1>
-  <div class="subtitle">التسجيل اليومي ومتابعة مهام العنبر</div>
+<h1>EL ZAYAT POULTRY</h1>
+<p>لوحة العامل | التسجيل اليومي للدورات</p>
 </header>
 
-<main class="container">
-
-<section class="welcome">
-  <h2>أهلاً بك في فريق الزيات للدواجن</h2>
-  <p>من هنا تقدر تسجل بيانات العنبر اليومية، وتتابع المهام المطلوبة منك، وترسل ملاحظاتك للمشرف أو المهندس المسؤول.</p>
-</section>
-
-<section class="stats">
-  <div class="stat">
-    <span>المهام اليومية</span>
-    <strong>0</strong>
-  </div>
-  <div class="stat">
-    <span>التسجيلات اليوم</span>
-    <strong>0</strong>
-  </div>
-  <div class="stat">
-    <span>التنبيهات</span>
-    <strong>0</strong>
-  </div>
-  <div class="stat">
-    <span>حالة العمل</span>
-    <strong style="font-size:16px">نشط</strong>
-  </div>
-</section>
-
-<h2 class="section-title">بيانات العمل</h2>
+<main>
 
 <div class="card">
-  <span class="tag">في انتظار ربط الحساب</span>
-  <h3>المزرعة والعنبر المسند إليك</h3>
-  <div class="info">
-    اسم المزرعة: لم يتم التحديد بعد<br>
-    اسم العنبر: لم يتم التحديد بعد<br>
-    الدورة: لم يتم التحديد بعد
-  </div>
+<h2>تسجيل بيانات اليوم</h2>
+
+<label>اختر الدورة</label>
+<select id="cycleId">
+<option value="">اختر الدورة</option>
+</select>
+
+<label>تاريخ التسجيل</label>
+<input type="date" id="recordDate">
+
+<div class="grid">
+<div>
+<label>عدد الطيور النافقة</label>
+<input type="number" id="dead" min="0" value="0">
+</div>
+<div>
+<label>سبب النفوق أو الملاحظات</label>
+<input id="deathReason" placeholder="اكتب السبب إن وجد">
+</div>
+<div>
+<label>كمية العلف (كجم)</label>
+<input type="number" id="feed" min="0" step="0.1">
+</div>
+<div>
+<label>كمية المياه (لتر)</label>
+<input type="number" id="water" min="0" step="0.1">
+</div>
+<div>
+<label>متوسط الوزن (جرام)</label>
+<input type="number" id="weight" min="0" step="0.1">
+</div>
+<div>
+<label>درجة الحرارة (°م)</label>
+<input type="number" id="temperature" step="0.1">
+</div>
+<div>
+<label>الرطوبة (%)</label>
+<input type="number" id="humidity" min="0" max="100" step="0.1">
+</div>
+<div>
+<label>الأدوية المستخدمة</label>
+<input id="medicine" placeholder="اسم الدواء والكمية">
+</div>
 </div>
 
-<h2 class="section-title">المهام اليومية</h2>
+<label>التحصينات المنفذة</label>
+<textarea id="vaccination" placeholder="اسم التحصين وتوقيت التنفيذ"></textarea>
 
-<div class="task">
-  <strong>متابعة المياه والعلف</strong><br>
-  تسجيل الاستهلاك وملاحظة أي مشكلة في خطوط المياه أو المعالف.
+<label>ملاحظات العامل</label>
+<textarea id="notes" placeholder="أي ملاحظات عن حالة العنبر والطيور"></textarea>
+
+<button onclick="saveRecord()">حفظ التسجيل اليومي</button>
+<p class="empty">سجل البيانات الفعلية التي تمت ملاحظتها أو تنفيذها فقط.</p>
 </div>
-
-<div class="task">
-  <strong>متابعة حالة الطيور</strong><br>
-  ملاحظة النشاط والحركة وتسجيل حالات النفوق وأسبابها إن أمكن.
-</div>
-
-<div class="task">
-  <strong>متابعة بيئة العنبر</strong><br>
-  تسجيل درجات الحرارة والرطوبة وملاحظة التهوية.
-</div>
-
-<h2 class="section-title">التسجيل اليومي</h2>
 
 <div class="card">
-  <h3>تسجيل بيانات العنبر</h3>
-  <div class="info">سجل البيانات الفعلية التي قمت بقياسها أو متابعتها خلال اليوم.</div>
-  <button onclick="showForm()">فتح نموذج التسجيل اليومي</button>
-</div>
-
-<section class="card form-card" id="dailyForm">
-  <h3>نموذج التسجيل اليومي</h3>
-
-  <label>التاريخ</label>
-  <input type="date" id="date">
-
-  <label>عدد الطيور النافقة</label>
-  <input type="number" id="dead" min="0" placeholder="عدد الطيور">
-
-  <label>سبب النفوق</label>
-  <select id="deathReason">
-    <option value="غير محدد">غير محدد</option>
-    <option>سبب معروف</option>
-    <option>اشتباه مرضي</option>
-    <option>إصابة أو استبعاد</option>
-    <option>أسباب أخرى</option>
-  </select>
-
-  <label>كمية العلف المستهلكة (كجم)</label>
-  <input type="number" id="feed" min="0" step="0.1" placeholder="الكمية بالكيلوجرام">
-
-  <label>كمية المياه المستهلكة (لتر)</label>
-  <input type="number" id="water" min="0" step="0.1" placeholder="الكمية باللتر">
-
-  <label>متوسط وزن الطيور (جرام)</label>
-  <input type="number" id="weight" min="0" step="0.1" placeholder="الوزن بالجرام">
-
-  <label>درجة الحرارة (°C)</label>
-  <input type="number" id="temperature" step="0.1" placeholder="درجة الحرارة">
-
-  <label>الرطوبة (%)</label>
-  <input type="number" id="humidity" min="0" max="100" step="0.1" placeholder="نسبة الرطوبة">
-
-  <label>ملاحظات العامل</label>
-  <textarea id="notes" placeholder="اكتب أي ملاحظات عن العنبر أو الطيور أو المعدات"></textarea>
-
-  <button onclick="saveRecord()">حفظ التسجيل</button>
-  <button class="secondary" onclick="hideForm()">إغلاق النموذج</button>
-  <div id="result" class="info"></div>
-</section>
-
-<h2 class="section-title">إرسال ملاحظة للمشرف</h2>
-
-<div class="card">
-  <label>اكتب الملاحظة</label>
-  <textarea id="message" placeholder="اكتب المشكلة أو الملاحظة التي تريد إبلاغ المشرف بها"></textarea>
-  <button onclick="sendMessage()">حفظ الملاحظة</button>
-  <div id="messageResult" class="info"></div>
-</div>
-
-<h2 class="section-title">سجل التسجيلات</h2>
-
-<div class="card">
-  <div id="records" class="info">لا توجد تسجيلات محفوظة حتى الآن.</div>
+<h2>سجل التسجيلات السابقة</h2>
+<div id="records"></div>
 </div>
 
 </main>
 
-<footer>
-  EL ZAYAT POULTRY — نظام إدارة ومتابعة صناعة الدواجن
-</footer>
-
 <script>
-function showForm(){
-  document.getElementById('dailyForm').style.display='block';
-  document.getElementById('dailyForm').scrollIntoView({behavior:'smooth'});
+let cycles=JSON.parse(localStorage.getItem("zayat_cycles")||"[]");
+let records=JSON.parse(localStorage.getItem("zayat_daily_records")||"[]");
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
-function hideForm(){
-  document.getElementById('dailyForm').style.display='none';
+
+function loadCycles(){
+let select=document.getElementById("cycleId");
+let active=cycles.filter(c=>c.status==="نشطة");
+
+select.innerHTML='<option value="">اختر الدورة</option>';
+
+active.forEach(c=>{
+select.innerHTML+=`<option value="${c.id}">${escapeHTML(c.name)} - ${escapeHTML(c.farm)} / ${escapeHTML(c.barn)}</option>`;
+});
+
+if(!active.length){
+select.innerHTML='<option value="">لا توجد دورات نشطة</option>';
 }
+}
+
 function saveRecord(){
-  const record={
-    date:document.getElementById('date').value,
-    dead:document.getElementById('dead').value,
-    deathReason:document.getElementById('deathReason').value,
-    feed:document.getElementById('feed').value,
-    water:document.getElementById('water').value,
-    weight:document.getElementById('weight').value,
-    temperature:document.getElementById('temperature').value,
-    humidity:document.getElementById('humidity').value,
-    notes:document.getElementById('notes').value
-  };
+let cycleId=document.getElementById("cycleId").value;
+let cycle=cycles.find(c=>String(c.id)===String(cycleId));
+let date=document.getElementById("recordDate").value;
 
-  if(!record.date){
-    alert('من فضلك اختر تاريخ التسجيل.');
-    return;
-  }
-
-  let records=JSON.parse(localStorage.getItem('workerRecords')||'[]');
-  records.push(record);
-  localStorage.setItem('workerRecords',JSON.stringify(records));
-
-  document.getElementById('result').innerText='تم حفظ التسجيل على هذا الجهاز بشكل تجريبي.';
-  showRecords();
+if(!cycle||!date){
+alert("اختر الدورة وتاريخ التسجيل");
+return;
 }
-function showRecords(){
-  const records=JSON.parse(localStorage.getItem('workerRecords')||'[]');
-  const area=document.getElementById('records');
 
-  if(records.length===0){
-    area.innerText='لا توجد تسجيلات محفوظة حتى الآن.';
-    return;
-  }
+let values={
+dead:document.getElementById("dead").value,
+feed:document.getElementById("feed").value,
+water:document.getElementById("water").value,
+weight:document.getElementById("weight").value,
+temperature:document.getElementById("temperature").value,
+humidity:document.getElementById("humidity").value
+};
 
-  area.innerHTML='';
-  records.slice().reverse().forEach((r)=>{
-    const item=document.createElement('div');
-    item.className='task';
-    item.textContent=
-      'التاريخ: '+r.date+
-      ' | النافق: '+(r.dead||'غير مسجل')+
-      ' | العلف: '+(r.feed||'غير مسجل')+
-      ' كجم | المياه: '+(r.water||'غير مسجل')+
-      ' لتر | الوزن: '+(r.weight||'غير مسجل')+
-      ' جرام | الحرارة: '+(r.temperature||'غير مسجل')+
-      ' | الرطوبة: '+(r.humidity||'غير مسجل')+
-      ' | الملاحظات: '+(r.notes||'لا توجد');
-    area.appendChild(item);
-  });
+for(let key in values){
+if(values[key]!==""&&Number(values[key])<0){
+alert("لا يمكن إدخال قيمة سالبة");
+return;
 }
-function sendMessage(){
-  const message=document.getElementById('message').value.trim();
-  if(!message){
-    alert('اكتب الملاحظة أولاً.');
-    return;
-  }
-  let messages=JSON.parse(localStorage.getItem('workerMessages')||'[]');
-  messages.push({message,date:new Date().toLocaleString('ar-EG')});
-  localStorage.setItem('workerMessages',JSON.stringify(messages));
-  document.getElementById('messageResult').innerText='تم حفظ الملاحظة على هذا الجهاز بشكل تجريبي.';
-  document.getElementById('message').value='';
 }
-showRecords();
+
+if(values.humidity!==""&&Number(values.humidity)>100){
+alert("الرطوبة يجب ألا تزيد عن 100%");
+return;
+}
+
+let record={
+id:Date.now(),
+cycleId:cycle.id,
+cycleName:cycle.name,
+farm:cycle.farm,
+barn:cycle.barn,
+date:date,
+dead:Number(values.dead||0),
+deathReason:document.getElementById("deathReason").value,
+feed:values.feed,
+water:values.water,
+weight:values.weight,
+temperature:values.temperature,
+humidity:values.humidity,
+medicine:document.getElementById("medicine").value,
+vaccination:document.getElementById("vaccination").value,
+notes:document.getElementById("notes").value
+};
+
+records.unshift(record);
+localStorage.setItem("zayat_daily_records",JSON.stringify(records));
+
+document.getElementById("deathReason").value="";
+document.getElementById("feed").value="";
+document.getElementById("water").value="";
+document.getElementById("weight").value="";
+document.getElementById("temperature").value="";
+document.getElementById("humidity").value="";
+document.getElementById("medicine").value="";
+document.getElementById("vaccination").value="";
+document.getElementById("notes").value="";
+
+renderRecords();
+alert("تم حفظ التسجيل اليومي تجريبيًا");
+}
+
+function renderRecords(){
+let box=document.getElementById("records");
+
+if(!records.length){
+box.innerHTML='<p class="empty">لا توجد تسجيلات حتى الآن.</p>';
+return;
+}
+
+box.innerHTML=records.map(r=>`
+<div class="record">
+<h3>${escapeHTML(r.cycleName)}</h3>
+<p class="info">
+المزرعة: ${escapeHTML(r.farm)}<br>
+العنبر: ${escapeHTML(r.barn)}<br>
+التاريخ: ${escapeHTML(r.date)}<br>
+النافق: ${r.dead} طائر<br>
+سبب النفوق: ${escapeHTML(r.deathReason||"غير محدد")}<br>
+العلف: ${escapeHTML(r.feed||"غير مسجل")} كجم<br>
+المياه: ${escapeHTML(r.water||"غير مسجلة")} لتر<br>
+متوسط الوزن: ${escapeHTML(r.weight||"غير مسجل")} جرام<br>
+الحرارة: ${escapeHTML(r.temperature||"غير مسجلة")} °م<br>
+الرطوبة: ${escapeHTML(r.humidity||"غير مسجلة")}%<br>
+الأدوية: ${escapeHTML(r.medicine||"لا يوجد")}<br>
+التحصينات: ${escapeHTML(r.vaccination||"لا يوجد")}<br>
+الملاحظات: ${escapeHTML(r.notes||"لا توجد")}
+</p>
+</div>
+`).join("");
+}
+
+document.getElementById("recordDate").value=
+new Date().toLocaleDateString("en-CA");
+
+loadCycles();
+renderRecords();
 </script>
 
 </body>
